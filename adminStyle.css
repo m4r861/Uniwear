@@ -1,0 +1,498 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --admin-bg: #0b1624;
+  --admin-bg-dark: #07101b;
+  --admin-card: #111f2e;
+  --admin-card-light: #17283a;
+
+  --navy: #064b87;
+  --blue: #0878c9;
+  --bright-blue: #1697e5;
+
+  --yellow: #ffc400;
+  --yellow-hover: #ffd033;
+
+  --text: #f4f8fc;
+  --text-soft: #b7c7d7;
+  --text-muted: #7f94a8;
+
+  --border: #26394c;
+  --input-bg: #0d1a28;
+  --white: #ffffff;
+
+  --shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+/* =========================================================
+   BASE STYLES
+========================================================= */
+
+html {
+  min-height: 100%;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Poppins", sans-serif;
+  color: var(--text);
+
+  background:
+    radial-gradient(
+      circle at 15% 20%,
+      rgba(8, 120, 201, 0.13),
+      transparent 30%
+    ),
+    radial-gradient(
+      circle at 85% 80%,
+      rgba(255, 196, 0, 0.06),
+      transparent 28%
+    ),
+    var(--admin-bg-dark);
+}
+
+button,
+input {
+  font-family: inherit;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* =========================================================
+   MAIN CONTAINER
+========================================================= */
+
+.admin-container {
+  min-height: 100vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 40px 20px;
+}
+
+/* =========================================================
+   ADMIN FORM CARD
+========================================================= */
+
+.ad-form-container {
+  position: relative;
+  overflow: hidden;
+
+  width: 100%;
+  max-width: 500px;
+
+  padding: 45px 48px 42px;
+
+  background: rgba(17, 31, 46, 0.97);
+
+  border: 1px solid var(--border);
+  border-radius: 16px;
+
+  box-shadow: var(--shadow);
+}
+
+/* Top accent line */
+
+.ad-form-container::before {
+  content: "";
+
+  position: absolute;
+  top: 0;
+  left: 0;
+
+  width: 100%;
+  height: 4px;
+
+  background: var(--yellow);
+}
+
+/* =========================================================
+   HEADER
+========================================================= */
+
+.ad-header {
+  margin-bottom: 32px;
+}
+
+.ad-header h2 {
+  margin-bottom: 10px;
+
+  color: var(--text-muted);
+
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.ad-header h1 {
+  margin-bottom: 8px;
+
+  color: var(--white);
+
+  font-size: 38px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.ad-header h1::after {
+  content: "";
+
+  display: block;
+
+  width: 45px;
+  height: 3px;
+
+  margin-top: 9px;
+
+  background: var(--yellow);
+  border-radius: 5px;
+}
+
+.ad-header p {
+  margin-top: 13px;
+
+  color: var(--text-soft);
+
+  font-size: 12px;
+  line-height: 1.6;
+}
+
+/* =========================================================
+   FORM
+========================================================= */
+
+.ad-form-login {
+  margin-bottom: 19px;
+}
+
+.ad-form-login label {
+  display: inline-block;
+
+  margin-bottom: 7px;
+
+  color: #dce7f1;
+
+  font-size: 12px;
+  font-weight: 500;
+}
+
+/* =========================================================
+   INPUTS
+========================================================= */
+
+.ad-email,
+.ad-password {
+  display: block;
+
+  width: 100%;
+  height: 45px;
+
+  padding: 0 14px;
+
+  background: var(--input-bg);
+
+  border: 1px solid var(--border);
+  border-radius: 7px;
+
+  outline: none;
+
+  color: var(--white);
+  font-size: 12px;
+
+  transition:
+    border-color 0.2s ease,
+    box-shadow 0.2s ease,
+    background 0.2s ease;
+}
+
+.ad-email::placeholder,
+.ad-password::placeholder {
+  color: #607589;
+}
+
+.ad-email:hover,
+.ad-password:hover {
+  border-color: #355069;
+}
+
+.ad-email:focus,
+.ad-password:focus {
+  border-color: var(--blue);
+
+  background: #0f1f2f;
+
+  box-shadow: 0 0 0 3px rgba(8, 120, 201, 0.12);
+}
+
+/* =========================================================
+   REMEMBER ME
+========================================================= */
+
+.ad-checkbox {
+  display: flex;
+  align-items: center;
+
+  margin: 4px 0 24px;
+
+  gap: 8px;
+}
+
+.ad-checkbox input {
+  width: 15px;
+  height: 15px;
+
+  accent-color: var(--blue);
+
+  cursor: pointer;
+}
+
+.ad-checkbox label {
+  color: var(--text-soft);
+
+  font-size: 11px;
+
+  cursor: pointer;
+}
+
+/* =========================================================
+   BUTTON CONTAINER
+========================================================= */
+
+.ad-container-btn {
+  width: 100%;
+  margin-top: 11px;
+}
+
+/* =========================================================
+   LOGIN BUTTON
+   Supports both <a> and <button>
+========================================================= */
+
+.ad-login-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 12px 16px;
+
+  border: none;
+  border-radius: 7px;
+
+  background: var(--blue);
+  color: var(--white);
+
+  font-size: 12px;
+  font-weight: 600;
+  font-family: inherit;
+
+  text-align: center;
+  text-decoration: none;
+
+  cursor: pointer;
+
+  transition:
+    background 0.2s ease,
+    transform 0.2s ease,
+    box-shadow 0.2s ease;
+}
+
+.ad-login-btn:hover {
+  background: var(--bright-blue);
+  color: var(--white);
+
+  transform: translateY(-1px);
+
+  box-shadow: 0 6px 18px rgba(8, 120, 201, 0.22);
+}
+
+.ad-login-btn:active {
+  transform: scale(0.98);
+}
+
+.ad-login-btn:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   STUDENT PORTAL BUTTON
+========================================================= */
+
+.ad-admin-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  width: 100%;
+  min-height: 44px;
+
+  padding: 12px 16px;
+
+  border: 1px solid #334a60;
+  border-radius: 7px;
+
+  background: transparent;
+  color: var(--text-soft);
+
+  font-size: 12px;
+  font-weight: 500;
+
+  text-align: center;
+  text-decoration: none;
+
+  transition:
+    background 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease,
+    transform 0.2s ease;
+}
+
+.ad-admin-btn:hover {
+  background: var(--admin-card-light);
+
+  border-color: #49637b;
+
+  color: var(--white);
+
+  transform: translateY(-1px);
+}
+
+.ad-admin-btn:focus-visible {
+  outline: 2px solid var(--yellow);
+  outline-offset: 3px;
+}
+
+/* =========================================================
+   ADMIN INDICATOR
+========================================================= */
+
+.ad-form-container::after {
+  content: "ADMIN ACCESS";
+
+  position: absolute;
+  top: 18px;
+  right: 20px;
+
+  padding: 5px 8px;
+
+  border: 1px solid rgba(255, 196, 0, 0.25);
+  border-radius: 5px;
+
+  background: rgba(255, 196, 0, 0.07);
+  color: var(--yellow);
+
+  font-size: 7px;
+  font-weight: 700;
+  letter-spacing: 1px;
+
+  pointer-events: none;
+}
+
+/* =========================================================
+   SOLID BACKGROUND
+========================================================= */
+
+body.solid-bg {
+  background:
+    radial-gradient(
+      circle at 20% 15%,
+      rgba(8, 120, 201, 0.12),
+      transparent 30%
+    ),
+    var(--admin-bg-dark);
+}
+
+/* =========================================================
+   RESPONSIVE DESIGN
+========================================================= */
+
+@media (max-width: 600px) {
+  .admin-container {
+    padding: 25px 15px;
+  }
+
+  .ad-form-container {
+    max-width: 100%;
+
+    padding: 38px 28px 32px;
+
+    border-radius: 13px;
+  }
+
+  .ad-header h1 {
+    font-size: 32px;
+  }
+
+  .ad-header h2 {
+    font-size: 10px;
+  }
+
+  .ad-header p {
+    font-size: 11px;
+  }
+
+  .ad-form-container::after {
+    top: 15px;
+    right: 15px;
+
+    font-size: 6px;
+  }
+}
+
+/* =========================================================
+   SMALL MOBILE
+========================================================= */
+
+@media (max-width: 400px) {
+  .admin-container {
+    padding: 15px;
+  }
+
+  .ad-form-container {
+    padding: 34px 22px 28px;
+  }
+
+  .ad-header h1 {
+    font-size: 29px;
+  }
+
+  .ad-header {
+    margin-bottom: 27px;
+  }
+
+  .ad-email,
+  .ad-password {
+    height: 43px;
+  }
+
+  .ad-login-btn,
+  .ad-admin-btn {
+    min-height: 42px;
+  }
+}
+
+/* =========================================================
+   REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

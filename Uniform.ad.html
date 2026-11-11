@@ -1,0 +1,879 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet"
+          href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap">
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="student-AdminViewProduct.css">
+
+    <title>Uniwear | ADMIN VIEW</title>
+  </head>
+  <body>
+    <header class="header">
+
+    <div class="header-inner">
+        <a href="Home.html" class="logo">
+            <span class="logo-uni">Uni</span>
+            <span class="logo-wear">Wear</span>
+        </a>
+
+        <nav class="navigation">
+            <a href="#" class="nav-link">
+                Home
+            </a>
+
+            <a href="#" class="nav-link active">
+                Uniform
+            </a>
+
+            <a href="#" class="nav-link">
+                Reservations
+            </a>
+
+            <a href="#" class="nav-link">
+                About
+            </a>
+
+            <a href="#" class="nav-link">
+                Contact
+            </a>
+        </nav>
+
+        <div class="header-actions">
+            <div class="search-box">
+
+                <i class="fa-solid fa-magnifying-glass"></i>
+
+                <input
+                    type="text"
+                    id="headerSearch"
+                    placeholder="Search uniforms..."
+                >
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="darkModeToggle">
+                <span class="slider"></span>
+            </label>
+
+            <div class="dropdown">
+            <button class="profile-button">
+
+                <i class="fa-solid fa-user"></i>
+
+            </button>
+
+            <div class="dropdown-menu">
+                <a href="">My Account</a>
+                <a href="">Settings</a>
+                <a href="">My Purchase</a>
+                <a href="">Log out<output></output></a>
+            </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+    <main class="main-container">
+
+        <section class="hero">
+            <div class="hero-content">
+                <span class="hero-small-title"></span>
+
+                <h1>Wear your
+                    <span>School Pride</span>
+                </h1>
+
+                <button class="primary-btn" id="availNow">
+
+                    Avail Now!
+                    <i class="fa-solid fa-arrow-right"></i>
+                
+                </button>
+            </div>
+
+            <button class="hero-arrow left">
+                <i class="fa-solid fa-chevron-left"></i>
+            </button>
+            <button class="hero-arrow right">
+                <i class="fa-solid fa-chevron-right"></i>
+            </button>
+
+        </section>
+
+        <section class="shop-area">
+
+            <aside class="filter-sidebar">
+
+                <div class="filter-header">
+
+                    <h3>
+                        <i class="fa-solid fa-sliders"></i>
+                        Filter Products
+                    </h3>
+
+                    <button id="clearFilter">
+                        Clear All
+                    </button>
+
+                </div>
+
+                <div class="filter-section">
+                    <label for="">
+                        Search
+                    </label>
+
+                    <div class="sidebar-search">
+
+                        <input type="text" id="sidebarSearch" placeholder="Search uniforms...">
+
+                        <i class="fa-solid fa-magnifying-glass"></i>
+                    </div>
+
+                </div>
+
+                <div class="filter-section">
+
+                    <div class="filter-title">
+                        Category
+                    </div>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="category-filter" checked>
+
+                        <span>All Uniforms</span>
+                    </label>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="category-filter" value="Tops">
+
+                        <span>Tops<span>
+                        <small>(0)</small>
+                    </label>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="category-filter" value="Bottoms">
+
+                        <span>Bottoms</span>
+                        <small>(0)</small>
+                    </label>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="category-filter" value="Outerwear">
+
+                        <span>Outerwear</span>
+                        <small>(0)</small>
+                    </label>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="category-filter" value="Accessories">
+
+                        <span>Accessories</span>
+                        <small>(0)</small>
+                    </label>
+
+                    <div class="filter-title">
+                        Gender
+                    </div>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="gender-filter" value="Male">
+
+                        <span>Male</span>
+                        <small>(0)</small>
+                    </label>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="gender-filter" value="Female">
+
+                        <span>Female</span>
+                        <small>(0)</small>
+                    </label>
+
+                    <div class="filter-title">
+                        Size
+                    </div>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="size-filter">
+
+                        <span>S</span>
+                        <small>(0)</small>
+                    </label>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="size-filter">
+
+                        <span>M</span>
+                        <small>(0)</small>
+                    </label>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="size-filter" >
+
+                        <span>L</span>
+                        <small>(0)</small>
+                    </label>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="category-filter">
+
+                        <span>XL</span>
+                        <small>(0)</small>
+                    </label>
+
+                    <label for="" class="check-option">
+
+                        <input type="checkbox" name="" id="category-filter">
+
+                        <span>XXL</span>
+                        <small>(0)</small>
+                    </label>
+                </div>
+            </aside>
+
+        <section class="products-area">
+
+            <div class="products-toolbar">
+
+                <div class="">
+
+                    Showing
+                    <strong id="resultCount">
+                        1-12
+                    </strong>
+                    of
+                    <strong id="totalcount">
+                        12
+                    </strong>
+                    results
+                </div>
+
+             
+                
+                <div class="toolbar-actions">
+
+                    <div class="add-product">
+                    <button class="add-btn">
+                        <i class="fa-solid fa-plus"></i>
+                    </button>
+
+                    <div class="add-product-form">
+                        <input type="image" id="addProduct">
+
+                        <label for="productCategory">Category</label>
+                        <input type="text" id="productCategory">
+
+                        <label for="productName">Name</label>
+                        <input type="text" id="productName">
+
+                        <label for="productSize">Size</label>
+                        <input type="text" id="productSize">
+
+                        <label for="productStock">Stock</label>
+                        <input type="text" id="productStock">
+
+                        <label for="productPrice">Price</label>
+                        <input type="text" id="productPrice">
+
+                        <button>Save</button>
+                        <button>Clear</button>
+                    </div>
+                    </div>
+
+                    <select name="" id="sortPorducts">
+
+                        <option value="featured">
+                            Sort by: Featured
+                        </option>
+
+                        <option value="low">
+                            Price: Low to High
+                        </option>
+
+                        <option value="high">
+                            Price: High to Low
+                        </option>
+
+                        <option value="name">
+                            Name: A-Z
+                        </option>
+
+                    </select>
+
+                    <button class="view-button" id="gridView">
+                        <i class="fa-solid fa-grip"></i>
+                    </button>
+                </div>
+
+            </div>
+            
+
+            <div class="product-grid" id="productGrid">
+            <!--PRODUCT 1-->
+            <div class="product-card">
+                        <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                    </div>
+                <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                            
+                            
+                        
+                        </div>
+            </div>
+
+            <!--PRODUCT 2-->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+            
+            </div>
+            <!--PRODUCT 3-->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        
+
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+
+            </div>
+
+            <!--PRODUCT 4-->
+            <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        
+
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+                        </div>
+
+                        <!--PRODUCT 5-->
+                        <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+                        </div>
+
+                        <!--PRODUCT 6-->
+                        <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        
+
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+                        </div>
+
+                        <!--PRODUCT 7-->
+                        <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        
+
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+                        </div>
+
+                        <!--PRODUCT 8-->
+                        <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        
+
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+                        </div>
+
+                        <!--PRODUCT 9-->
+                        <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        
+
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+                        </div>
+
+                        <!--PRODUCT 10-->
+                        <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        
+
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+                        </div>
+
+                        <!--PRODUCT 11-->
+                        <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        
+
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+                        </div>
+
+                        <!--PRODUCT 12-->
+                        <div class="product-card">
+                <div class="product-image">
+                    <img src="standardUniform.png" alt="productImage">
+                </div>
+                        
+
+                        <div class="product-info">
+                            <div class="product-name">
+                                Product Name
+                            </div>
+                            
+                            <h2 class="product-category">
+                                Top • Male  
+                            </h2>
+                            <h2 class="product-price">
+                                ₱ 0.00
+                            </h2>
+
+                            <h2 class="product-stock">
+                                • In Stock (0)
+                            </h2>
+
+                            <div class="product-size">
+                            <button>S</button>
+                            <button>M</button>
+                            <button>L</button>
+                            <button>XL</button>
+                            </div>
+                            <div>
+                                <button class="reserve-button">
+                                    <i class="fa-regular fa-calendar"></i>
+                                Reserve
+                            </button>
+                        </div>
+                        </div>
+                        </div>
+            </div>
+
+            <div class="pagination">
+
+                <button id="previousPage">
+                    <i class="fa-solid fa-chevron-left"></i>
+                </button>
+
+                <button class="page active">
+                    1
+                </button>
+
+                <button class="page">
+                    2
+                </button>
+
+                <button class="page">
+                    3
+                </button>
+
+                <button class="page">
+                    4
+                </button>
+
+                <button id="previousPage">
+                    <i class="fa-solid fa-chevron-right"></i>
+                </button>
+
+            </div>
+
+            
+        </section>
+        </section>
+
+        <footer class="footer">
+
+            <div class="footer-inner">
+
+                <div class="footer-brand">
+
+                    <div class="hanger-logo">
+                        <span></span>
+                    </div>
+                    <span>
+                        Uni<span>Wear</span>
+                    </span>
+                    <p>(ano ilalagay ko rito??? HAHAHAHAHAHAHA)</p>
+
+                    <div class="socials">
+
+                        <i class="fa-brands fa-facebook-f"></i>
+                        <i class="fa-brands fa-instagram"></i>
+                        <i class="fa-brands fa-youtube"></i>
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </div>
+
+                </div>
+                    <div class="footer-column">
+
+                        <h4>Quick Links</h4>
+
+                        <a href="">Home</a>
+                        <a href="">Stock</a>
+                        <a href="">Reservations</a>
+                        <a href="">About</a>
+                        <a href="">Contact</a>
+                    
+                    </div>
+
+                    <div class="footer-column">
+
+                        <h4>Categories</h4>
+
+                        <a href="">Tops</a>
+                        <a href="">Bottoms</a>
+                        <a href="">Outerwear</a>
+                        <a href="">Accessories</a>
+                        <a href="">All Uniforms</a>
+                    
+                    </div>
+
+                </div>
+
+                <div class="footer-bottom">
+
+                    <span>
+                        Privacy Policy &nbsp | &nbsp;
+                        Terms of Service
+                    </span>
+                    
+                </div>
+
+        </footer>
+</body>
+</html>
+
+<script>
+  
+</script>

@@ -1,0 +1,276 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b2238">
+  <title>UniWear | Analysis & Reports</title>
+
+  <link rel="stylesheet" href="analysisReportStyle.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+</head>
+
+<body>
+  <main class="reports-page">
+
+    <header class="page-header">
+      <div>
+        <a href="adminDashboard.html" class="back-link">
+          <i class="fa-solid fa-arrow-left"></i> Back to Dashboard
+        </a>
+        <span class="eyebrow">UN IWEAR ADMINISTRATION</span>
+        <h1>Analysis &amp; Reports</h1>
+        <p>Review inventory, reservation, and student activity in one place.</p>
+      </div>
+
+      <button type="button" class="button button-primary" id="refreshReports">
+        <i class="fa-solid fa-arrows-rotate"></i> Refresh Reports
+      </button>
+    </header>
+
+    <!-- SUMMARY -->
+    <section class="summary-grid" aria-label="Report summary">
+
+      <article class="summary-card">
+        <div class="card-heading">
+          <span class="icon inventory">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </span>
+          <span class="card-label">Inventory</span>
+        </div>
+        <p>Total Products</p>
+        <h2 id="totalProducts">0</h2>
+        <a href="adminDashboard.html#products">Manage products <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-heading">
+          <span class="icon students">
+            <i class="fa-solid fa-users"></i>
+          </span>
+          <span class="card-label">Students</span>
+        </div>
+        <p>Registered Students</p>
+        <h2 id="totalStudents">0</h2>
+        <a href="adminDashboard.html#students">Manage students <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-heading">
+          <span class="icon reservations">
+            <i class="fa-solid fa-calendar-check"></i>
+          </span>
+          <span class="card-label">Reservations</span>
+        </div>
+        <p>Total Reservations</p>
+        <h2 id="totalReservations">0</h2>
+        <a href="adminDashboard.html#reservations">View reservations <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+      <article class="summary-card">
+        <div class="card-heading">
+          <span class="icon pending">
+            <i class="fa-solid fa-clock"></i>
+          </span>
+          <span class="card-label">Pending</span>
+        </div>
+        <p>Pending Reservations</p>
+        <h2 id="pendingReservations">0</h2>
+        <a href="adminDashboard.html#reservations">Review requests <i class="fa-solid fa-arrow-right"></i></a>
+      </article>
+
+    </section>
+
+    <!-- OVERALL ANALYSIS -->
+    <section class="report-section">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">CONSOLIDATED OVERVIEW</span>
+          <h2>Overall Analysis</h2>
+          <p>A combined overview of the three major areas of UniWear.</p>
+        </div>
+      </div>
+
+      <div class="analysis-grid">
+
+        <!-- INVENTORY -->
+        <article class="analysis-card">
+          <div class="analysis-heading">
+            <span class="icon inventory">
+              <i class="fa-solid fa-boxes-stacked"></i>
+            </span>
+            <div>
+              <h3>Inventory Analysis</h3>
+              <p>Product availability and stock levels</p>
+            </div>
+          </div>
+
+          <div class="metric-list">
+            <div class="metric-row">
+              <span>Total Products</span>
+              <strong id="inventoryProducts">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Total Stock Units</span>
+              <strong id="inventoryUnits">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Low-Stock Sizes</span>
+              <strong id="lowStockSizes">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Out-of-Stock Sizes</span>
+              <strong id="outOfStockSizes">0</strong>
+            </div>
+          </div>
+
+          <a class="card-link" href="adminDashboard.html#size-stock">
+            Open Stock Management <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </article>
+
+        <!-- RESERVATIONS -->
+        <article class="analysis-card">
+          <div class="analysis-heading">
+            <span class="icon reservations">
+              <i class="fa-solid fa-calendar-check"></i>
+            </span>
+            <div>
+              <h3>Reservation Analysis</h3>
+              <p>Request status and fulfillment</p>
+            </div>
+          </div>
+
+          <div class="metric-list">
+            <div class="metric-row">
+              <span>Total Reservations</span>
+              <strong id="reservationTotal">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Pending</span>
+              <strong id="reservationPending">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Approved</span>
+              <strong id="reservationApproved">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Completed</span>
+              <strong id="reservationCompleted">0</strong>
+            </div>
+          </div>
+
+          <a class="card-link" href="adminDashboard.html#reservations">
+            Open Reservations <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </article>
+
+        <!-- STUDENTS -->
+        <article class="analysis-card">
+          <div class="analysis-heading">
+            <span class="icon students">
+              <i class="fa-solid fa-user-graduate"></i>
+            </span>
+            <div>
+              <h3>Student Analysis</h3>
+              <p>Registration and account status</p>
+            </div>
+          </div>
+
+          <div class="metric-list">
+            <div class="metric-row">
+              <span>Total Students</span>
+              <strong id="studentTotal">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Active Accounts</span>
+              <strong id="studentActive">0</strong>
+            </div>
+            <div class="metric-row">
+              <span>Inactive Accounts</span>
+              <strong id="studentInactive">0</strong>
+            </div>
+          </div>
+
+          <a class="card-link" href="adminDashboard.html#students">
+            Open Student Management <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- REPORT REVIEW TABLE -->
+    <section class="report-section">
+      <div class="section-heading">
+        <div>
+          <h2>Report Review</h2>
+          <p>Track which reports have been reviewed by the administrator.</p>
+        </div>
+      </div>
+
+      <div class="table-container">
+        <table>
+          <thead>
+            <tr>
+              <th>Report</th>
+              <th>Description</th>
+              <th>Status</th>
+              <th>Last Reviewed</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="reportTableBody">
+            <tr>
+              <td><strong>Inventory Analysis</strong></td>
+              <td>Stock levels and replenishment needs.</td>
+              <td><span class="status status-pending" id="inventoryStatus">Needs Review</span></td>
+              <td id="inventoryUpdated">Not reviewed</td>
+              <td>
+                <button class="button button-small review-button" data-report="inventory" type="button">
+                  <i class="fa-solid fa-check"></i> Mark Reviewed
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Reservation Analysis</strong></td>
+              <td>Reservation totals and request progress.</td>
+              <td><span class="status status-pending" id="reservationsStatus">Needs Review</span></td>
+              <td id="reservationsUpdated">Not reviewed</td>
+              <td>
+                <button class="button button-small review-button" data-report="reservations" type="button">
+                  <i class="fa-solid fa-check"></i> Mark Reviewed
+                </button>
+              </td>
+            </tr>
+
+            <tr>
+              <td><strong>Student Analysis</strong></td>
+              <td>Student registrations and account activity.</td>
+              <td><span class="status status-pending" id="studentsStatus">Needs Review</span></td>
+              <td id="studentsUpdated">Not reviewed</td>
+              <td>
+                <button class="button button-small review-button" data-report="students" type="button">
+                  <i class="fa-solid fa-check"></i> Mark Reviewed
+                </button>
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="page-footer">
+      <span>&copy; 2026 UniWear. All rights reserved.</span>
+      <span>Analysis &amp; Reports</span>
+    </footer>
+
+  </main>
+
+
+</body>
+</html>

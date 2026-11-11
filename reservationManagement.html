@@ -1,0 +1,479 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fc">
+
+  <title>UniWear | Reservation Management</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="reservationManagementStyle.css">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+  <!-- =====================================
+       HEADER
+  ====================================== -->
+
+  <header class="topbar">
+
+    <div class="header-left">
+
+      <a href="adminDashboard.html" class="back-button">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Dashboard
+      </a>
+
+      <div class="page-heading">
+
+        <p class="breadcrumb">
+          UniWear / Management
+        </p>
+
+        <h1>Reservation Management</h1>
+
+      </div>
+
+    </div>
+
+    <div class="header-right">
+
+      <div class="system-status">
+        <span class="status-dot"></span>
+        System Online
+      </div>
+
+      <button
+        type="button"
+        class="profile-button"
+        aria-label="Administrator profile"
+      >
+        <i class="fa-solid fa-user"></i>
+      </button>
+
+    </div>
+
+  </header>
+
+
+  <!-- =====================================
+       MAIN CONTENT
+  ====================================== -->
+
+  <main class="main-content">
+
+
+    <!-- =====================================
+         RESERVATION ANALYTICS
+    ====================================== -->
+
+    <section class="analytics-section">
+
+      <div class="analytics-heading">
+
+        <div>
+          <h2>Reservation Overview</h2>
+
+          <p>
+            Monitor and track all uniform reservation activities.
+          </p>
+        </div>
+
+      </div>
+
+
+      <div class="analytics-grid">
+
+
+        <!-- TOTAL RESERVATIONS -->
+
+        <article class="analytics-card">
+
+          <div class="analytics-icon blue">
+            <i class="fa-solid fa-clipboard-list"></i>
+          </div>
+
+          <div class="analytics-info">
+
+            <h3 id="totalReservations">0</h3>
+
+            <p>Total Reservations</p>
+
+          </div>
+
+        </article>
+
+
+        <!-- PENDING RESERVATIONS -->
+
+        <article class="analytics-card">
+
+          <div class="analytics-icon orange">
+            <i class="fa-solid fa-clock"></i>
+          </div>
+
+          <div class="analytics-info">
+
+            <h3 id="pendingReservations">0</h3>
+
+            <p>Pending Reservations</p>
+
+          </div>
+
+        </article>
+
+
+        <!-- APPROVED RESERVATIONS -->
+
+        <article class="analytics-card">
+
+          <div class="analytics-icon green">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+
+          <div class="analytics-info">
+
+            <h3 id="approvedReservations">0</h3>
+
+            <p>Approved Reservations</p>
+
+          </div>
+
+        </article>
+
+
+        <!-- COMPLETED RESERVATIONS -->
+
+        <article class="analytics-card">
+
+          <div class="analytics-icon purple">
+            <i class="fa-solid fa-box-open"></i>
+          </div>
+
+          <div class="analytics-info">
+
+            <h3 id="completedReservations">0</h3>
+
+            <p>Completed Reservations</p>
+
+          </div>
+
+        </article>
+
+
+        <!-- CANCELLED RESERVATIONS -->
+
+        <article class="analytics-card">
+
+          <div class="analytics-icon red">
+            <i class="fa-solid fa-ban"></i>
+          </div>
+
+          <div class="analytics-info">
+
+            <h3 id="cancelledReservations">0</h3>
+
+            <p>Cancelled Reservations</p>
+
+          </div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+
+
+    <!-- =====================================
+         RESERVATION LIST
+    ====================================== -->
+
+    <section class="content-card reservation-section">
+
+
+      <!-- SECTION HEADER -->
+
+      <div class="section-header">
+
+        <div>
+
+          <h2>Reservation List</h2>
+
+          <p>
+            View, review, and manage student uniform reservations.
+          </p>
+
+        </div>
+
+        <span class="reservation-count" id="reservationCount">
+          0 Reservations
+        </span>
+
+      </div>
+
+
+
+      <!-- =====================================
+           SEARCH AND FILTERS
+      ====================================== -->
+
+      <div class="table-toolbar">
+
+
+        <!-- SEARCH -->
+
+        <div class="search-box">
+
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="search"
+            id="reservationSearch"
+            placeholder="Search student, ID, or uniform..."
+            aria-label="Search reservations"
+          >
+
+        </div>
+
+
+        <!-- STATUS FILTER -->
+
+        <select
+          id="statusFilter"
+          aria-label="Filter by reservation status"
+        >
+
+          <option value="">All Statuses</option>
+
+          <option value="Pending">Pending</option>
+
+          <option value="Approved">Approved</option>
+
+          <option value="Ready for Pickup">Ready for Pickup</option>
+
+          <option value="Completed">Completed</option>
+
+          <option value="Cancelled">Cancelled</option>
+
+          <option value="Rejected">Rejected</option>
+
+        </select>
+
+
+        <!-- DATE FILTER -->
+
+        <select
+          id="dateFilter"
+          aria-label="Filter reservations by date"
+        >
+
+          <option value="">All Dates</option>
+
+          <option value="today">Today</option>
+
+          <option value="week">This Week</option>
+
+          <option value="month">This Month</option>
+
+        </select>
+
+      </div>
+
+
+
+      <!-- =====================================
+           SCROLLABLE RESERVATION TABLE
+      ====================================== -->
+
+      <div class="table-wrapper">
+
+        <table class="reservation-table">
+
+          <thead>
+
+            <tr>
+
+              <th>Reservation ID</th>
+
+              <th>Student Information</th>
+
+              <th>Uniform Details</th>
+
+              <th>Quantity</th>
+
+              <th>Reservation Date</th>
+
+              <th>Pickup Date</th>
+
+              <th>Status</th>
+
+              <th>Actions</th>
+
+            </tr>
+
+          </thead>
+
+
+          <tbody id="reservationTableBody">
+
+            <!--
+              Reservation records will be loaded here
+              using reservationManagementScript.js.
+            -->
+
+            <tr>
+
+              <td colspan="8" class="empty-table">
+
+                <i class="fa-solid fa-calendar-xmark"></i>
+
+                <strong>No reservations found</strong>
+
+                <span>
+                  Student reservations will appear here when submitted.
+                </span>
+
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+
+      <!-- =====================================
+           TABLE FOOTER
+           NO PAGINATION
+      ====================================== -->
+
+      <div class="table-footer">
+
+        <p id="showingReservations">
+          Showing 0 reservations
+        </p>
+
+      </div>
+
+    </section>
+
+  </main>
+
+
+
+  <!-- =====================================
+       RESERVATION DETAILS MODAL
+  ====================================== -->
+
+  <div
+    class="modal-overlay"
+    id="reservationModal"
+    hidden
+  >
+
+    <div class="modal-card">
+
+
+      <!-- MODAL HEADER -->
+
+      <div class="modal-header">
+
+        <div>
+
+          <h2>Reservation Details</h2>
+
+          <p>
+            Review the selected reservation information.
+          </p>
+
+        </div>
+
+        <button
+          type="button"
+          class="modal-close"
+          id="closeModal"
+          aria-label="Close modal"
+        >
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+
+      </div>
+
+
+
+      <!-- MODAL CONTENT -->
+
+      <div
+        class="modal-body"
+        id="reservationDetails"
+      >
+
+        <!-- Reservation details will be inserted here. -->
+
+      </div>
+
+
+
+      <!-- MODAL FOOTER -->
+
+      <div class="modal-actions">
+
+        <button
+          type="button"
+          class="cancel-button"
+          id="closeDetails"
+        >
+          Close
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+
+  <!-- =====================================
+       FOOTER
+  ====================================== -->
+
+  <footer class="page-footer">
+
+    <span>
+      © 2026 UniWear. Admin Management.
+    </span>
+
+    <span>
+      Uniform Reservation Management System
+    </span>
+
+  </footer>
+
+</div>
+
+
+<script src="reservationManagementScript.js"></script>
+
+
+</body>
+</html>

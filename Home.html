@@ -1,0 +1,746 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142238">
+
+    <title>UniWear | Home</title>
+
+    <!-- =====================================
+         DARK MODE INITIALIZATION
+    ====================================== -->
+    <script>
+        try {
+            const savedTheme =
+                localStorage.getItem("uniwear-dark-mode") ??
+                localStorage.getItem("uniwearDarkMode");
+
+            if (savedTheme === "true") {
+                document.documentElement.classList.add("dark-mode");
+            }
+        } catch (error) {
+            // Use default theme if localStorage is unavailable.
+        }
+    </script>
+
+    <!-- =====================================
+         FONTS AND ICONS
+    ====================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- =====================================
+         HOME STYLESHEET
+    ====================================== -->
+    <link rel="stylesheet" href="homeStyle.css">
+
+</head>
+
+<body>
+
+    <!-- =========================================
+         HEADER
+    ========================================== -->
+
+    <header class="header">
+
+        <div class="header-inner">
+
+            <!-- LOGO -->
+            <a href="Home.html" class="logo">
+                <span>Uni</span><b>Wear</b>
+            </a>
+
+            <!-- NAVIGATION -->
+            <nav class="navigation">
+
+                <a href="Home.html" class="nav-link active">
+                    Home
+                </a>
+
+                <a href="Uniform.html" class="nav-link">
+                    Uniform
+                </a>
+
+                <a href="Reservation.html" class="nav-link">
+                    Reservations
+                </a>
+
+                <a href="about.html" class="nav-link">
+                    About
+                </a>
+
+                <a href="contact.html" class="nav-link">
+                    Contact
+                </a>
+
+            </nav>
+
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+
+                <!-- DARK MODE -->
+                <label class="switch">
+
+                    <input
+                        type="checkbox"
+                        id="darkModeToggle"
+                        aria-label="Toggle dark mode"
+                    >
+
+                    <span class="slider"></span>
+
+                </label>
+
+                <!-- PROFILE DROPDOWN -->
+                <div class="header-profile">
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="headerProfileButton"
+                        aria-label="Open profile menu"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileDropdown"
+                    >
+                        <i class="fa-solid fa-user-circle"></i>
+                    </button>
+
+                    <!-- DROPDOWN MENU -->
+                    <div
+                        class="profile-dropdown"
+                        id="profileDropdown"
+                    >
+
+                        <!-- STUDENT INFORMATION -->
+                        <div class="dropdown-user-info">
+
+                            <div class="dropdown-user-icon">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <div class="dropdown-user-details">
+
+                                <strong id="headerStudentName">
+                                    Student Name
+                                </strong>
+
+                                <span id="headerStudentEmail">
+                                    student@email.com
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="dropdown-divider"></div>
+
+                        <!-- MY PROFILE -->
+                        <a
+                            href="profile.html"
+                            class="dropdown-item"
+                        >
+                            <i class="fa-solid fa-user-pen"></i>
+                            <span>My Profile</span>
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <!-- LOGOUT -->
+                        <button
+                            type="button"
+                            class="dropdown-item logout-item"
+                            id="logoutButton"
+                        >
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Logout</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- =========================================
+         MAIN CONTENT
+    ========================================== -->
+
+    <main class="main-container">
+
+        <!-- =====================================
+             SHOP BY CATEGORY
+        ====================================== -->
+
+        <section class="section category-section">
+
+            <!-- SECTION HEADING -->
+            <div class="section-heading">
+
+                <div>
+                    <h2>Shop by Category</h2>
+
+                    <p>
+                        Find the perfect uniform for your school needs.
+                    </p>
+                </div>
+
+                <a href="Uniform.html">
+                    View All Categories
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <!-- CATEGORY GRID -->
+            <div class="category-grid">
+
+                <!-- TOPS -->
+                <a
+                    href="Uniform.html?category=Tops"
+                    class="category-card"
+                    data-category="Tops"
+                >
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-shirt"></i>
+                    </div>
+
+                    <div>
+                        <h3>Tops</h3>
+
+                        <span data-category-count="Tops">
+                            Browse collection
+                        </span>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right category-arrow"></i>
+
+                </a>
+
+                <!-- BOTTOMS -->
+                <a
+                    href="Uniform.html?category=Bottoms"
+                    class="category-card"
+                    data-category="Bottoms"
+                >
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-person"></i>
+                    </div>
+
+                    <div>
+                        <h3>Bottoms</h3>
+
+                        <span data-category-count="Bottoms">
+                            Browse collection
+                        </span>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right category-arrow"></i>
+
+                </a>
+
+                <!-- OUTERWEAR -->
+                <a
+                    href="Uniform.html?category=Outerwear"
+                    class="category-card"
+                    data-category="Outerwear"
+                >
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-person-dress"></i>
+                    </div>
+
+                    <div>
+                        <h3>Outerwear</h3>
+
+                        <span data-category-count="Outerwear">
+                            Browse collection
+                        </span>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right category-arrow"></i>
+
+                </a>
+
+                <!-- ACCESSORIES -->
+                <a
+                    href="Uniform.html?category=Accessories"
+                    class="category-card"
+                    data-category="Accessories"
+                >
+
+                    <div class="category-icon">
+                        <i class="fa-solid fa-bag-shopping"></i>
+                    </div>
+
+                    <div>
+                        <h3>Accessories</h3>
+
+                        <span data-category-count="Accessories">
+                            Browse collection
+                        </span>
+                    </div>
+
+                    <i class="fa-solid fa-chevron-right category-arrow"></i>
+
+                </a>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             AVAILABLE UNIFORMS
+             DYNAMIC PRODUCT SECTION
+        ====================================== -->
+
+        <section
+            class="section featured-section"
+            id="availableUniforms"
+        >
+
+            <!-- SECTION HEADING -->
+            <div class="section-heading">
+
+                <div>
+                    <h2>Available Uniforms</h2>
+
+                    <p>
+                        Explore the latest uniforms available in UniWear.
+                    </p>
+                </div>
+
+                <a href="Uniform.html">
+                    View All Products
+                    <i class="fa-solid fa-arrow-right"></i>
+                </a>
+
+            </div>
+
+            <!-- DYNAMIC UNIFORM CONTAINER -->
+            <div
+                class="product-grid"
+                id="featuredUniformsGrid"
+                data-source="admin-uniforms"
+            >
+
+                <!-- LOADING STATE -->
+                <div class="uniform-loading-state">
+
+                    <i class="fa-solid fa-shirt"></i>
+
+                    <p>
+                        Loading available uniforms...
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             PROMOTIONAL SECTION
+        ====================================== -->
+
+        <section class="promo-grid">
+
+            <!-- SCHOOL UNIFORMS PROMO -->
+            <div class="promo-card promo-light">
+
+                <div>
+
+                    <span class="promo-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </span>
+
+                    <h2>
+                        School Uniforms<br>
+                        for Every Grade
+                    </h2>
+
+                    <p>
+                        From elementary to high school, we've got you covered
+                        with comfortable and quality uniforms.
+                    </p>
+
+                    <a href="Uniform.html" class="yellow-btn">
+                        Browse Collection
+                        <i class="fa-solid fa-arrow-right"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            <!-- QUALITY PROMO -->
+            <div class="promo-card promo-dark">
+
+                <span class="promo-icon white-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </span>
+
+                <div>
+
+                    <h2>
+                        Quality You<br>
+                        Can Trust
+                    </h2>
+
+                    <p>
+                        Premium materials, comfortable fit, and uniforms
+                        made for everyday school wear.
+                    </p>
+
+                    <!-- QUALITY FEATURES -->
+                    <div class="quality-items">
+
+                        <div>
+                            <i class="fa-solid fa-shield"></i>
+                            <span>Durable</span>
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-shirt"></i>
+                            <span>Comfortable</span>
+                        </div>
+
+                        <div>
+                            <i class="fa-solid fa-gear"></i>
+                            <span>Easy Care</span>
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- =====================================
+             WHY CHOOSE US
+        ====================================== -->
+
+        <section class="why-section">
+
+            <!-- HEADING -->
+            <div class="why-heading">
+
+                <h2>Why Choose UniWear?</h2>
+
+                <p>
+                    More than just uniforms — we're part of your school journey.
+                </p>
+
+            </div>
+
+            <!-- BENEFITS -->
+            <div class="benefits">
+
+                <!-- DELIVERY -->
+                <div class="benefit">
+
+                    <i class="fa-solid fa-truck-fast"></i>
+
+                    <div>
+                        <h3>Fast & Reliable Reservation</h3>
+
+                        <p>
+                            Get your uniform on time, every time.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- QUALITY -->
+                <div class="benefit">
+
+                    <i class="fa-solid fa-shield-halved"></i>
+
+                    <div>
+                        <h3>High-Quality Materials</h3>
+
+                        <p>
+                            Comfortable, durable, made for everyday wear.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- SELECTION -->
+                <div class="benefit">
+
+                    <i class="fa-solid fa-users"></i>
+
+                    <div>
+                        <h3>Wide Selection</h3>
+
+                        <p>
+                            All sizes and styles for every student and teacher.
+                        </p>
+                    </div>
+
+                </div>
+
+                <!-- TRUST -->
+                <div class="benefit">
+
+                    <i class="fa-regular fa-heart"></i>
+
+                    <div>
+                        <h3>Trusted by Students & Teachers</h3>
+
+                        <p>
+                            Supporting students and teachers.
+                        </p>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         FOOTER
+    ========================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <!-- FOOTER BRAND -->
+            <div>
+
+                <div class="footer-logo">
+                    <span>Uni</span><b>Wear</b>
+                </div>
+
+                <p>
+                    Quality uniforms for everyone.
+                </p>
+
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div>
+
+                <h4>Quick Links</h4>
+
+                <a href="Home.html">Home</a>
+                <a href="Uniform.html">Uniforms</a>
+                <a href="Reservation.html">Reservations</a>
+
+            </div>
+
+            <!-- CATEGORIES -->
+            <div>
+
+                <h4>Categories</h4>
+
+                <a href="Uniform.html?category=Tops">Tops</a>
+                <a href="Uniform.html?category=Bottoms">Bottoms</a>
+                <a href="Uniform.html?category=Outerwear">Outerwear</a>
+                <a href="Uniform.html?category=Accessories">Accessories</a>
+
+            </div>
+
+            <!-- SOCIAL MEDIA -->
+            <div>
+
+                <h4>Follow Us</h4>
+
+                <div class="socials">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+
+    <!-- =========================================
+         PROFILE DROPDOWN AND LOGOUT
+    ========================================== -->
+
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+
+            const profileButton =
+                document.getElementById("headerProfileButton");
+
+            const profileDropdown =
+                document.getElementById("profileDropdown");
+
+            const logoutButton =
+                document.getElementById("logoutButton");
+
+            const headerStudentName =
+                document.getElementById("headerStudentName");
+
+            const headerStudentEmail =
+                document.getElementById("headerStudentEmail");
+
+
+            // LOAD STUDENT INFORMATION
+            try {
+
+                const student =
+                    JSON.parse(localStorage.getItem("uniwearStudent")) || {};
+
+                const fullName =
+                    student.fullName ||
+                    [student.firstName, student.lastName]
+                        .filter(Boolean)
+                        .join(" ") ||
+                    student.name ||
+                    "Student Name";
+
+                const email =
+                    student.email ||
+                    "student@email.com";
+
+                headerStudentName.textContent = fullName;
+                headerStudentEmail.textContent = email;
+
+            } catch (error) {
+
+                console.error("Unable to load student information:", error);
+
+            }
+
+
+            // TOGGLE PROFILE DROPDOWN
+            if (profileButton && profileDropdown) {
+
+                profileButton.addEventListener("click", function (event) {
+
+                    event.stopPropagation();
+
+                    const isOpen =
+                        profileDropdown.classList.toggle("show");
+
+                    profileButton.setAttribute(
+                        "aria-expanded",
+                        String(isOpen)
+                    );
+
+                });
+
+
+                // CLOSE WHEN CLICKING OUTSIDE
+                document.addEventListener("click", function (event) {
+
+                    if (
+                        !profileDropdown.contains(event.target) &&
+                        !profileButton.contains(event.target)
+                    ) {
+
+                        profileDropdown.classList.remove("show");
+
+                        profileButton.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                    }
+
+                });
+
+
+                // CLOSE WITH ESCAPE KEY
+                document.addEventListener("keydown", function (event) {
+
+                    if (event.key === "Escape") {
+
+                        profileDropdown.classList.remove("show");
+
+                        profileButton.setAttribute(
+                            "aria-expanded",
+                            "false"
+                        );
+
+                    }
+
+                });
+
+            }
+
+
+            // LOGOUT
+            if (logoutButton) {
+
+                logoutButton.addEventListener("click", function () {
+
+                    const confirmLogout = confirm(
+                        "Are you sure you want to log out?"
+                    );
+
+                    if (confirmLogout) {
+
+                        // Clear the current student session.
+                        localStorage.removeItem("uniwearStudent");
+
+                        // Redirect to login page.
+                        window.location.href = "Login.html";
+
+                    }
+
+                });
+
+            }
+
+        });
+    </script>
+
+
+    <!-- =========================================
+         HOME JAVASCRIPT
+    ========================================== -->
+
+    <script src="homeScript.js"></script>
+
+</body>
+</html>

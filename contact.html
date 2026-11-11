@@ -1,0 +1,315 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  
+
+<script>
+
+  const savedTheme = localStorage.getItem("uniwear-dark-mode");
+
+    if (savedTheme === "true") {
+        document.documentElement.classList.add("dark-mode");
+    }
+    
+        try {
+            const saved =
+                localStorage.getItem("uniwear-dark-mode") ??
+                localStorage.getItem("uniwearDarkMode");
+
+            if (saved === "true") {
+                document.documentElement.classList.add("dark-mode");
+            }
+        } catch (error) {
+            // Keep the default theme if storage is unavailable.
+        }
+    </script>
+
+
+  <link
+    rel="stylesheet"
+    href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+  />
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+  />
+  <link rel="stylesheet" href="contactSyle.css" />
+
+  <title>Uniwear | Contact</title>
+</head>
+
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="Home.html" class="logo">
+        <span>Uni</span><b>Wear</b>
+      </a>
+
+      <nav class="navigation">
+        <a href="Home.html" class="nav-link">Home</a>
+        <a href="Uniform.html" class="nav-link">Uniform</a>
+        <a href="Reservation.html" class="nav-link">Reservations</a>
+        <a href="about.html" class="nav-link">About</a>
+        <a href="contact.html" class="nav-link active">Contact</a>
+      </nav>
+
+      <div class="header-actions">
+        <label class="switch" title="Toggle dark mode">
+          <input
+            type="checkbox"
+            id="darkModeToggle"
+            aria-label="Toggle dark mode"
+          />
+          <span class="slider"></span>
+        </label>
+
+        <div class="profile-wrapper">
+          <button
+            type="button"
+            class="profile-button"
+            id="profileButton"
+            aria-label="Open profile menu"
+            aria-expanded="false"
+            aria-controls="profileDropdown"
+          >
+            <i class="fa-solid fa-user"></i>
+          </button>
+
+          
+          <div class="profile-dropdown" id="profileDropdown">
+            
+            <!--<a href="profile.html">
+              <i class="fa-solid fa-user"></i>
+              My Profile
+            </a>
+
+            <a href="Reservation.html">
+              <i class="fa-solid fa-calendar-check"></i>
+              Reservations
+            </a>
+          -->
+
+            <button type="button" class="logout-item" id="logoutButton">
+              <i class="fa-solid fa-right-from-bracket"></i>
+              Log Out
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-container">
+    <!-- CONTACT HERO -->
+    <section class="contact-hero">
+      <div class="hero-content">
+        <span class="hero-label">GET IN TOUCH</span>
+
+        <h1>We'd Love to Hear From You</h1>
+
+        <p>
+          Have questions about our uniforms, orders, or reservations?
+          Send us a message and our UniWear team will be happy to help.
+        </p>
+      </div>
+    </section>
+
+    <!-- CONTACT SECTION -->
+    <section class="contact-section">
+      <div class="contact-container">
+
+        <!-- CONTACT INFORMATION -->
+        <div class="contact-information">
+          <span class="section-label">CONTACT US</span>
+
+          <h2>Let's Start a Conversation</h2>
+
+          <p class="contact-description">
+            Whether you need help choosing the right uniform, checking product
+            availability, or learning more about our services, we're here to
+            assist you.
+          </p>
+
+          <div class="contact-details">
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fa-solid fa-envelope"></i>
+              </div>
+
+              <div>
+                <span>Email Us</span>
+                <a href="mailto:support@uniwear.com">
+                  support@uniwear.com
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fa-solid fa-phone"></i>
+              </div>
+
+              <div>
+                <span>Call Us</span>
+                <a href="tel:+639123456789">
+                  +63 912 345 6789
+                </a>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fa-solid fa-clock"></i>
+              </div>
+
+              <div>
+                <span>Business Hours</span>
+                <p>Monday – Friday</p>
+                <p>8:00 AM – 5:00 PM</p>
+              </div>
+            </div>
+
+            <div class="contact-item">
+              <div class="contact-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+
+              <div>
+                <span>Our Location</span>
+                <p>Contact us for pickup information.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- CONTACT FORM -->
+        <div class="contact-form-card">
+          <div class="form-header">
+            <span class="section-label">SEND A MESSAGE</span>
+            <h2>How Can We Help?</h2>
+          </div>
+
+          <form id="contactForm">
+            <div class="form-group">
+              <label for="fullName">Full Name</label>
+              <input
+                type="text"
+                id="fullName"
+                name="fullName"
+                placeholder="Enter your full name"
+                required
+              />
+              <small class="form-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="email">Email Address</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="Enter your email address"
+                required
+              />
+              <small class="form-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="subject">Subject</label>
+              <select id="subject" name="subject" required>
+                <option value="" disabled selected>Select a subject</option>
+                <option value="uniform-inquiry">Uniform Inquiry</option>
+                <option value="order-status">Order Status</option>
+                <option value="reservation">Reservation</option>
+                <option value="size-and-availability">
+                  Sizes and Availability
+                </option>
+                <option value="other">Other</option>
+              </select>
+              <small class="form-error"></small>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Your Message</label>
+              <textarea
+                id="message"
+                name="message"
+                placeholder="Write your message here..."
+                maxlength="1000"
+                required
+              ></textarea>
+
+              <div class="message-bottom">
+                <small class="form-error"></small>
+                <span id="characterCount">0 / 1000</span>
+              </div>
+            </div>
+
+            <button type="submit" class="submit-button">
+              <span>Send Message</span>
+              <i class="fa-solid fa-paper-plane"></i>
+            </button>
+
+            <div class="success-message" id="successMessage">
+              <i class="fa-solid fa-circle-check"></i>
+
+              <div>
+                <strong>Message Ready!</strong>
+                <span>
+                  Your form is valid, but no message has been sent because a
+                  submission service is not connected.
+                </span>
+              </div>
+            </div>
+          </form>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-logo">
+          <span>Uni</span><b>Wear</b>
+        </div>
+        <p>Quality uniforms for every student.</p>
+      </div>
+
+      <div>
+        <h4>Quick Links</h4>
+        <a href="Home.html">Home</a>
+        <a href="Uniform.html">Uniforms</a>
+        <a href="Reservation.html">Reservations</a>
+      </div>
+
+      <div>
+        <h4>Categories</h4>
+        <a href="Uniform.html">Tops</a>
+        <a href="Uniform.html">Bottoms</a>
+        <a href="Uniform.html">Outerwear</a>
+        <a href="Uniform.html">Accessories</a>
+      </div>
+
+      <div>
+        <h4>Follow Us</h4>
+        <div class="socials">
+          <i class="fa-brands fa-facebook"></i>
+          <i class="fa-brands fa-instagram"></i>
+          <i class="fa-brands fa-x-twitter"></i>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Keep your existing contact form script -->
+  <script src="contactScript.js"></script>
+
+  <!-- New dark mode and logout features -->
+  <script src="contactFeatures.js"></script>
+</body>
+</html>

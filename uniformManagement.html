@@ -1,0 +1,420 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f5f7fc">
+
+  <title>UniWear | Uniform Management</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="uniformManagementStyle.css">
+</head>
+
+<body>
+
+<div class="page-wrapper">
+
+  <!-- HEADER -->
+  <header class="topbar">
+
+    <div class="header-left">
+      <a href="adminDashboard.html" class="back-button">
+        <i class="fa-solid fa-arrow-left"></i>
+        Back to Dashboard
+      </a>
+
+      <div class="page-heading">
+        <p class="breadcrumb">UniWear / Management</p>
+        <h1>Uniform Management</h1>
+      </div>
+    </div>
+
+    <div class="header-right">
+      <div class="system-status">
+        <span class="status-dot"></span>
+        System Online
+      </div>
+
+      <button class="profile-button" type="button" aria-label="Administrator profile">
+        <i class="fa-solid fa-user"></i>
+      </button>
+    </div>
+
+  </header>
+
+
+  <main class="main-content">
+
+    <!-- ANALYTICS -->
+    <section class="analytics-section">
+
+      <div class="analytics-heading">
+        <div>
+          <h2>Inventory Overview</h2>
+          <p>Summary of your registered uniform inventory.</p>
+        </div>
+      </div>
+
+      <div class="analytics-grid">
+
+        <article class="analytics-card">
+          <div class="analytics-icon blue">
+            <i class="fa-solid fa-shirt"></i>
+          </div>
+
+          <div class="analytics-info">
+            <h3 id="totalProducts">0</h3>
+            <p>Registered Products</p>
+          </div>
+        </article>
+
+        <article class="analytics-card">
+          <div class="analytics-icon green">
+            <i class="fa-solid fa-boxes-stacked"></i>
+          </div>
+
+          <div class="analytics-info">
+            <h3 id="totalStock">0</h3>
+            <p>Available Units</p>
+          </div>
+        </article>
+
+        <article class="analytics-card">
+          <div class="analytics-icon orange">
+            <i class="fa-solid fa-triangle-exclamation"></i>
+          </div>
+
+          <div class="analytics-info">
+            <h3 id="lowStockProducts">0</h3>
+            <p>Needs Restocking</p>
+          </div>
+        </article>
+
+        <article class="analytics-card">
+          <div class="analytics-icon red">
+            <i class="fa-solid fa-circle-xmark"></i>
+          </div>
+
+          <div class="analytics-info">
+            <h3 id="outOfStockProducts">0</h3>
+            <p>Out of Stock</p>
+          </div>
+        </article>
+
+      </div>
+
+    </section>
+
+
+    <!-- REGISTERED UNIFORMS: DIRECTLY BELOW ANALYTICS -->
+    <section class="content-card registered-section">
+
+      <div class="section-header">
+
+        <div>
+          <h2>Registered Uniforms</h2>
+          <p>View and manage your available uniform products.</p>
+        </div>
+
+        <span class="product-count" id="productCount">0 Products</span>
+
+      </div>
+
+      <div class="table-toolbar">
+
+        <div class="search-box">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <input
+            type="search"
+            id="productSearch"
+            placeholder="Search uniform..."
+          >
+        </div>
+
+        <select id="productCategoryFilter" aria-label="Filter by category">
+          <option value="">All Categories</option>
+          <option value="Top">Top</option>
+          <option value="Bottom">Bottom</option>
+          <option value="Outerwear">Outerwear</option>
+          <option value="Accessories">Accessories</option>
+        </select>
+
+        <select id="productGenderFilter" aria-label="Filter by gender">
+          <option value="">All Genders</option>
+          <option value="Male">Male</option>
+          <option value="Female">Female</option>
+          <option value="Unisex">Unisex</option>
+        </select>
+
+      </div>
+
+      <div class="table-wrapper">
+
+        <table class="uniform-table">
+
+          <thead>
+            <tr>
+              <th>Uniform</th>
+              <th>Category</th>
+              <th>Gender</th>
+              <th>Price</th>
+              <th>Total Stock</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="productTableBody">
+
+            <tr>
+              <td colspan="7" class="empty-table">
+                <i class="fa-solid fa-box-open"></i>
+                <strong>No uniforms registered yet</strong>
+                <span>New uniforms will appear here after being added.</span>
+              </td>
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- ADD NEW UNIFORM -->
+    <section class="content-card form-card">
+
+      <div class="section-header form-title">
+
+        <div class="form-heading-icon">
+          <i class="fa-solid fa-plus"></i>
+        </div>
+
+        <div>
+          <h2>Add New Uniform</h2>
+          <p>Enter the product details and initial inventory.</p>
+        </div>
+
+      </div>
+
+
+      <form id="productForm">
+
+        <!-- PRODUCT INFORMATION -->
+        <div class="form-section">
+
+          <div class="subsection-heading">
+            <i class="fa-solid fa-circle-info"></i>
+            <h3>Product Information</h3>
+          </div>
+
+          <div class="form-grid">
+
+            <div class="form-group">
+              <label for="productName">Uniform Name <span>*</span></label>
+              <input
+                type="text"
+                id="productName"
+                name="productName"
+                placeholder="e.g. School Polo Shirt"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="productCategory">Category <span>*</span></label>
+              <select id="productCategory" name="productCategory" required>
+                <option value="" disabled selected>Select category</option>
+                <option value="Top">Top</option>
+                <option value="Bottom">Bottom</option>
+                <option value="Outerwear">Outerwear</option>
+                <option value="Accessories">Accessories</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="productPrice">Price (₱) <span>*</span></label>
+              <input
+                type="number"
+                id="productPrice"
+                name="productPrice"
+                placeholder="0.00"
+                min="0"
+                step="0.01"
+                required
+              >
+            </div>
+
+            <div class="form-group">
+              <label for="productGender">Gender</label>
+              <select id="productGender" name="productGender">
+                <option value="Unisex">Unisex</option>
+                <option value="Male">Male</option>
+                <option value="Female">Female</option>
+              </select>
+            </div>
+
+            <div class="form-group full-width">
+              <label for="productDescription">Description</label>
+              <textarea
+                id="productDescription"
+                name="productDescription"
+                rows="4"
+                placeholder="Enter product description..."
+              ></textarea>
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- PRODUCT IMAGE -->
+        <div class="form-section">
+
+          <div class="subsection-heading">
+            <i class="fa-solid fa-image"></i>
+            <h3>Product Image</h3>
+          </div>
+
+          <div class="image-upload-area">
+
+            <div class="upload-placeholder" id="uploadPlaceholder">
+
+              <div class="upload-icon">
+                <i class="fa-solid fa-cloud-arrow-up"></i>
+              </div>
+
+              <h4>Upload product image</h4>
+              <p>PNG, JPG or JPEG</p>
+
+              <label for="productImage" class="upload-button">
+                <i class="fa-solid fa-folder-open"></i>
+                Choose Image
+              </label>
+
+            </div>
+
+            <input
+              type="file"
+              id="productImage"
+              name="productImage"
+              accept="image/png,image/jpeg"
+              hidden
+            >
+
+            <div class="image-preview-container" id="imagePreviewContainer" hidden>
+
+              <img id="imagePreview" alt="Uniform preview">
+
+              <div class="image-preview-actions">
+                <span id="fileName"></span>
+
+                <button type="button" id="removeImage" class="remove-image">
+                  <i class="fa-solid fa-trash"></i>
+                  Remove
+                </button>
+              </div>
+
+            </div>
+
+          </div>
+
+        </div>
+
+
+        <!-- INITIAL INVENTORY -->
+        <div class="form-section">
+
+          <div class="subsection-heading">
+            <i class="fa-solid fa-boxes-stacked"></i>
+            <h3>Initial Inventory</h3>
+          </div>
+
+          <p class="section-description">
+            Enter the starting quantity for each available size.
+          </p>
+
+          <div class="inventory-grid">
+
+            <div class="inventory-item">
+              <label for="productStockS">Small (S)</label>
+              <input type="number" id="productStockS" min="0" value="0">
+            </div>
+
+            <div class="inventory-item">
+              <label for="productStockM">Medium (M)</label>
+              <input type="number" id="productStockM" min="0" value="0">
+            </div>
+
+            <div class="inventory-item">
+              <label for="productStockL">Large (L)</label>
+              <input type="number" id="productStockL" min="0" value="0">
+            </div>
+
+            <div class="inventory-item">
+              <label for="productStockXL">Extra Large (XL)</label>
+              <input type="number" id="productStockXL" min="0" value="0">
+            </div>
+
+          </div>
+
+          <div class="total-stock">
+            <div>
+              <strong>Total Initial Stock</strong>
+              <span>Combined quantity of all sizes</span>
+            </div>
+
+            <h3 id="productStockTotal">0</h3>
+          </div>
+
+        </div>
+
+
+        <!-- FORM BUTTONS -->
+        <div class="form-actions">
+
+          <button type="reset" class="cancel-button">
+            <i class="fa-solid fa-rotate-left"></i>
+            Clear Form
+          </button>
+
+          <button type="submit" class="submit-button">
+            <i class="fa-solid fa-plus"></i>
+            Add Uniform
+          </button>
+
+        </div>
+
+        <div id="productFormMessage" class="form-message" aria-live="polite"></div>
+
+      </form>
+
+    </section>
+
+  </main>
+
+
+  <footer class="page-footer">
+    <span>© 2026 UniWear. Admin Management.</span>
+    <span>Uniform Reservation Management System</span>
+  </footer>
+
+</div>
+
+
+<!-- BASIC IMAGE PREVIEW AND STOCK CALCULATION -->
+<script>
+
+</script>
+
+</body>
+</html>

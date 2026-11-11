@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Uniwear | Admin Portal</title>
+
+    <link rel="stylesheet" href="adminStyle.css">
+</head>
+
+<body class="solid-bg">
+
+    <div class="admin-container">
+        <div class="ad-form-container">
+
+            <!-- Admin Portal Header -->
+            <div class="ad-header">
+                <h2>ADMIN PORTAL</h2>
+                <h1>UNIWEAR</h1>
+                <p>Sign in to access the admin dashboard.</p>
+            </div>
+
+            <!-- Admin Login Form -->
+            <form id="adminLoginForm">
+
+                <!-- Username -->
+                <div class="ad-form-login">
+                    <label for="username">Username</label>
+                    <br>
+
+                    <input
+                        type="text"
+                        class="ad-email"
+                        id="username"
+                        name="username"
+                        placeholder="Enter your username"
+                        autocomplete="username"
+                        required
+                    >
+                </div>
+
+                <!-- Password -->
+                <div class="ad-form-login">
+                    <label for="password">Password</label>
+                    <br>
+
+                    <input
+                        type="password"
+                        class="ad-password"
+                        id="password"
+                        name="password"
+                        placeholder="Enter your password"
+                        autocomplete="current-password"
+                        required
+                    >
+                </div>
+
+                <!-- Remember Me -->
+                <div class="ad-checkbox">
+                    <input
+                        type="checkbox"
+                        name="rememberme"
+                        id="ad-rememberme"
+                        value="yes"
+                    >
+
+                    <label for="ad-rememberme">
+                        Remember Me
+                    </label>
+                </div>
+
+                <!-- Login Button -->
+                <div class="ad-container-btn">
+                    <a href="./adminDashboard.html"
+                       class="ad-login-btn">
+                        Login
+                    </a>
+                </div>
+
+                <!-- Student Portal Button -->
+                <div class="ad-container-btn">
+                    <a
+                        href="./login.html"
+                        class="ad-admin-btn"
+                    >
+                        Student Portal
+                    </a>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</body>
+</html>

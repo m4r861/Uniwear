@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <link rel="stylesheet" href="style.css" />
+
+    <title>Uniwear | Student Portal</title>
+  </head>
+
+  <body>
+    <div class="container">
+      <div class="form-container">
+        <!-- =========================================
+                 LEFT BRANDING PANEL
+            ========================================== -->
+
+        <div class="brand-panel">
+          <div class="brand-content">
+            <div class="logo">Uni<span>Wear</span></div>
+
+            <span class="portal-label"> STUDENT PORTAL </span>
+
+            <h1>
+              Your uniform.
+              <br />
+              Your <span>identity.</span>
+            </h1>
+
+            <p>
+              Easily manage your school uniforms, check availability, and keep
+              track of your reservations in one place.
+            </p>
+          </div>
+
+          <div class="brand-footer">
+            <span>School Uniform Management System</span>
+          </div>
+        </div>
+
+        <!-- =========================================
+                 LOGIN PANEL
+            ========================================== -->
+
+        <div class="login-panel">
+          <div class="login-content">
+            <!-- HEADER -->
+
+            <div class="header">
+              <span class="mobile-portal"> STUDENT PORTAL </span>
+
+              <h2>Welcome back</h2>
+
+              <p>Log in to continue to your UniWear account.</p>
+            </div>
+
+            <!-- FORM -->
+
+            <form action="submit">
+              <!-- EMAIL -->
+
+              <div class="form-login">
+                <label for="email"> Email </label>
+
+                <div class="input-wrapper">
+                  <i class="fa-regular fa-envelope"></i>
+
+                  <input
+                    type="email"
+                    class="email"
+                    id="email"
+                    name="email"
+                    placeholder="Enter your email"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- PASSWORD -->
+
+              <div class="form-login">
+                <label for="password"> Password </label>
+
+                <div class="input-wrapper">
+                  <i class="fa-solid fa-lock"></i>
+
+                  <input
+                    type="password"
+                    class="password"
+                    id="password"
+                    name="password"
+                    placeholder="Enter your password"
+                    required
+                  />
+                </div>
+              </div>
+
+              <!-- OPTIONS -->
+
+              <div class="checkbox">
+                <label class="remember-label">
+                  <input type="checkbox" name="rememberme" id="rememberme" />
+
+                  <span> Remember me </span>
+                </label>
+
+                <a href="#" id="fp"> Forgot password? </a>
+              </div>
+
+              <!-- LOGIN -->
+
+              <div class="container-btn">
+                <button type="submit" class="login-btn">
+                  Login
+                  <i class="fa-solid fa-arrow-right"></i>
+                </button>
+              </div>
+
+              <!-- DIVIDER -->
+
+              <div class="login-divider">
+                <span>or</span>
+              </div>
+
+              <!-- ADMIN -->
+
+              <div class="container-btn">
+                <a href="admin.html" class="admin-btn"> Continue as Admin </a>
+              </div>
+            </form>
+
+            <!-- FOOTER -->
+
+            <div class="container-footer">
+              <p>
+                Not a student?
+                <a href="#"> Contact your school administration. </a>
+              </p>
+            </div>
+
+            <!-- SECURITY -->
+
+            <div class="login-security">
+              <i class="fa-solid fa-shield-halved"></i>
+
+              <span> Secure Student Portal </span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- FONT AWESOME -->
+
+    <script src="loginScript.js"></script>
+  </body>
+</html>
