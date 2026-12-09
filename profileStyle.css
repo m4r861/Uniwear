@@ -1,0 +1,1075 @@
+/* =========================================================
+   1. ROOT VARIABLES
+========================================================= */
+
+:root {
+    --navy: #0b2238;
+    --navy-light: #123653;
+    --blue: #285b8a;
+    --blue-dark: #204b72;
+    --blue-light: #eaf2fb;
+    --yellow: #ffc400;
+
+    --purple: #7556b8;
+    --orange: #d8872b;
+    --green: #23865b;
+    --red: #c74646;
+
+    --text: #193653;
+    --muted: #718096;
+    --border: #e1e8f0;
+    --background: #f4f7fb;
+    --white: #ffffff;
+
+    --surface: var(--white);
+    --surface-soft: #f5faff;
+    --surface-tint: var(--blue-light);
+    --heading: var(--navy);
+    --link: var(--blue);
+    --icon: var(--navy);
+
+    --btn-bg: var(--navy);
+    --btn-bg-hover: var(--navy-light);
+    --btn-text: var(--white);
+
+    --header-bg: var(--white);
+    --footer-bg: var(--navy);
+
+    --chip-hover: #d9e2ec;
+    --switch-off: #d0d5da;
+    --switch-on: var(--navy);
+
+    --hero-from: var(--blue-light);
+    --hero-to: #f5faff;
+    --image-blend: multiply;
+
+    --shadow: 0 5px 20px rgba(11, 34, 56, 0.055);
+    --shadow-hover: 0 12px 28px rgba(11, 34, 56, 0.1);
+
+    --radius: 14px;
+    --radius-sm: 9px;
+    --transition: 0.2s ease;
+
+    color-scheme: light;
+}
+
+/* =========================================================
+   2. DARK MODE
+========================================================= */
+
+html.dark-mode body {
+    --blue: #5b9bd5;
+    --blue-dark: #7db2e3;
+    --blue-light: #16314b;
+
+    --text: #d6e4f2;
+    --muted: #8ea4ba;
+    --border: #1f3a54;
+    --background: #07121d;
+
+    --surface: #0d1f31;
+    --surface-soft: #112a41;
+    --surface-tint: #16314b;
+
+    --heading: #eaf3fc;
+    --link: #8cc0ee;
+    --icon: #cfe3f7;
+
+    --btn-bg: #285b8a;
+    --btn-bg-hover: #3472a8;
+    --btn-text: #ffffff;
+
+    --header-bg: #0a1a2a;
+    --footer-bg: #050e17;
+
+    --chip-hover: #1d3a56;
+    --switch-off: var(--yellow);
+    --switch-on: #2a4560;
+
+    --hero-from: #112a41;
+    --hero-to: #0b1d2e;
+    --image-blend: normal;
+
+    --shadow: 0 5px 20px rgba(0, 0, 0, 0.35);
+    --shadow-hover: 0 12px 28px rgba(0, 0, 0, 0.5);
+
+    color-scheme: dark;
+}
+
+/* =========================================================
+   3. GENERAL STYLES
+========================================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background: var(--background);
+    color: var(--text);
+    font-family: Arial, Helvetica, sans-serif;
+    transition: background var(--transition), color var(--transition);
+}
+
+button,
+input,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+.main-container {
+    width: 92%;
+    max-width: 1400px;
+    margin: 28px auto 40px;
+    flex: 1;
+}
+
+/* =========================================================
+   4. STICKY HEADER
+========================================================= */
+
+.header {
+    width: 100%;
+    height: 65px;
+    padding: 0 4%;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+    box-shadow: var(--shadow);
+
+    transition: background var(--transition);
+}
+
+/* Back Button */
+
+.return-button {
+    width: 40px;
+    height: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+    color: var(--heading);
+    font-size: 18px;
+
+    transition: var(--transition);
+}
+
+.return-button:hover {
+    background: var(--surface-tint);
+    color: var(--link);
+}
+
+/* =========================================================
+   5. HEADER PROFILE DROPDOWN
+========================================================= */
+
+.header-profile {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.header-profile-button {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: transparent;
+    color: var(--heading);
+    border: none;
+    border-radius: 50%;
+
+    font-size: 29px;
+    transition: var(--transition);
+}
+
+.header-profile-button:hover {
+    background: var(--surface-tint);
+    color: var(--link);
+}
+
+.header-profile-button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+/* Dropdown Container */
+
+.profile-dropdown {
+    position: absolute;
+    top: calc(100% + 12px);
+    right: 0;
+
+    width: 245px;
+    display: none;
+    padding: 10px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow-hover);
+
+    z-index: 1100;
+}
+
+.profile-dropdown.show {
+    display: block;
+    animation: dropdownFade 0.2s ease;
+}
+
+@keyframes dropdownFade {
+    from {
+        opacity: 0;
+        transform: translateY(-7px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* Dropdown User Information */
+
+.dropdown-user-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    padding: 10px;
+}
+
+.dropdown-user-icon {
+    width: 38px;
+    height: 38px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    background: var(--surface-tint);
+    color: var(--icon);
+    border-radius: 50%;
+}
+
+.dropdown-user-details {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.dropdown-user-details strong {
+    color: var(--heading);
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+
+.dropdown-user-details span {
+    color: var(--muted);
+    font-size: 11px;
+    overflow-wrap: anywhere;
+}
+
+/* Dropdown Divider */
+
+.dropdown-divider {
+    height: 1px;
+    background: var(--border);
+    margin: 7px 0;
+}
+
+/* Dropdown Items */
+
+.dropdown-item {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 11px 10px;
+
+    background: transparent;
+    color: var(--text);
+    border: none;
+    border-radius: var(--radius-sm);
+
+    text-align: left;
+    font-size: 13px;
+    transition: var(--transition);
+}
+
+.dropdown-item i {
+    width: 17px;
+    text-align: center;
+    color: var(--icon);
+}
+
+.dropdown-item:hover {
+    background: var(--surface-tint);
+}
+
+.logout-item {
+    color: var(--red);
+}
+
+.logout-item i {
+    color: var(--red);
+}
+
+.logout-item:hover {
+    background: rgba(199, 70, 70, 0.1);
+}
+
+/* =========================================================
+   6. PROFILE SECTION
+========================================================= */
+
+.profile-section {
+    width: 100%;
+    overflow: hidden;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+
+    margin-bottom: 25px;
+}
+
+.cover-photo {
+    width: 100%;
+    height: 150px;
+    background: var(--navy);
+}
+
+.profile-content {
+    min-height: 140px;
+
+    display: flex;
+    align-items: center;
+    gap: 22px;
+
+    padding: 0 30px 22px;
+    position: relative;
+}
+
+/* Profile Picture */
+
+.profile-picture-container {
+    width: 125px;
+    height: 125px;
+    flex-shrink: 0;
+    position: relative;
+    margin-top: -55px;
+}
+
+.profile-picture {
+    width: 125px;
+    height: 125px;
+
+    display: block;
+    object-fit: cover;
+
+    border-radius: 50%;
+    border: 5px solid var(--surface);
+
+    background: var(--surface-tint);
+    box-shadow: var(--shadow);
+}
+
+.edit-picture-button {
+    position: absolute;
+    right: 3px;
+    bottom: 7px;
+
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--yellow);
+    color: var(--navy);
+
+    border: 3px solid var(--surface);
+    border-radius: 50%;
+
+    font-size: 13px;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.edit-picture-button:hover {
+    transform: scale(1.1);
+    box-shadow: var(--shadow);
+}
+
+/* Student Basic Information */
+
+.student-basic-info {
+    flex: 1;
+    min-width: 0;
+    padding-top: 12px;
+}
+
+.student-basic-info h1 {
+    color: var(--heading);
+    font-size: 24px;
+    font-weight: 700;
+    margin-bottom: 7px;
+    overflow-wrap: anywhere;
+}
+
+.student-basic-info p {
+    color: var(--muted);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/* Edit Profile Button */
+
+.edit-profile-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    padding: 11px 18px;
+
+    background: var(--btn-bg);
+    color: var(--btn-text);
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.edit-profile-button:hover {
+    background: var(--btn-bg-hover);
+    transform: translateY(-2px);
+}
+
+/* =========================================================
+   7. DASHBOARD LAYOUT
+========================================================= */
+
+.dashboard-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 2fr) minmax(260px, 0.9fr);
+
+    align-items: start;
+    gap: 22px;
+}
+
+.reservation-section,
+.personal-info-section {
+    min-width: 0;
+    padding: 24px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.reservation-section:hover,
+.personal-info-section:hover {
+    box-shadow: var(--shadow-hover);
+}
+
+/* =========================================================
+   8. SECTION HEADINGS
+========================================================= */
+
+.section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    color: var(--heading);
+    font-size: 19px;
+    font-weight: 700;
+    margin-bottom: 5px;
+}
+
+.section-heading p {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+.heading-icon {
+    color: var(--icon);
+    font-size: 23px;
+}
+
+/* =========================================================
+   9. RESERVATION TABLE
+========================================================= */
+
+.reservation-table-container {
+    width: 100%;
+}
+
+.table-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    margin-bottom: 15px;
+}
+
+.table-header h3 {
+    color: var(--heading);
+    font-size: 15px;
+    font-weight: 700;
+}
+
+.table-header select {
+    padding: 8px 12px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-size: 12px;
+    outline: none;
+    cursor: pointer;
+}
+
+.table-header select:focus {
+    border-color: var(--blue);
+}
+
+/* Table Wrapper */
+
+.table-responsive {
+    width: 100%;
+    overflow-x: auto;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+}
+
+.reservation-table {
+    width: 100%;
+    border-collapse: collapse;
+    white-space: nowrap;
+    font-size: 12px;
+}
+
+.reservation-table th {
+    padding: 13px 11px;
+
+    background: var(--surface-tint);
+    color: var(--heading);
+
+    text-align: left;
+    font-weight: 700;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.reservation-table td {
+    padding: 14px 11px;
+
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+}
+
+.reservation-table tbody tr:last-child td {
+    border-bottom: none;
+}
+
+.reservation-table tbody tr {
+    transition: var(--transition);
+}
+
+.reservation-table tbody tr:hover {
+    background: var(--surface-soft);
+}
+
+.empty-message {
+    padding: 25px !important;
+    text-align: center;
+    color: var(--muted) !important;
+}
+
+/* =========================================================
+   10. PERSONAL INFORMATION
+========================================================= */
+
+.personal-info-section {
+    height: fit-content;
+}
+
+.personal-info-list {
+    display: flex;
+    flex-direction: column;
+}
+
+.info-item {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    padding: 15px 0;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.info-item:last-child {
+    border-bottom: none;
+    padding-bottom: 0;
+}
+
+.info-item > i {
+    width: 37px;
+    height: 37px;
+    flex-shrink: 0;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface-tint);
+    color: var(--icon);
+
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+}
+
+.info-item span {
+    display: block;
+    color: var(--muted);
+    font-size: 11px;
+    margin-bottom: 5px;
+}
+
+.info-item p {
+    color: var(--text);
+    font-size: 13px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* =========================================================
+   11. EDIT PROFILE SECTION
+========================================================= */
+
+.edit-profile-section {
+    display: none;
+    width: 100%;
+
+    padding: 25px;
+    margin-top: 25px;
+
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+
+    box-shadow: var(--shadow);
+}
+
+.edit-profile-section.active {
+    display: block;
+}
+
+.edit-form-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    margin-bottom: 22px;
+}
+
+.edit-form-header h2 {
+    color: var(--heading);
+    font-size: 20px;
+    margin-bottom: 5px;
+}
+
+.edit-form-header p {
+    color: var(--muted);
+    font-size: 13px;
+}
+
+/* Close Button */
+
+.close-button {
+    width: 35px;
+    height: 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--surface-tint);
+    color: var(--text);
+
+    border: none;
+    border-radius: 50%;
+
+    transition: var(--transition);
+}
+
+.close-button:hover {
+    background: var(--chip-hover);
+}
+
+/* Form Grid */
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 17px;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+}
+
+.form-group.full-width {
+    grid-column: 1 / -1;
+}
+
+.form-group label {
+    color: var(--heading);
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group select {
+    width: 100%;
+    padding: 11px 12px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    outline: none;
+
+    transition: var(--transition);
+}
+
+.form-group input:focus,
+.form-group select:focus {
+    border-color: var(--blue);
+    box-shadow: 0 0 0 3px rgba(40, 91, 138, 0.1);
+}
+
+.form-group input:disabled {
+    background: var(--surface-soft);
+    color: var(--muted);
+    cursor: not-allowed;
+}
+
+/* Form Message */
+
+.profile-message {
+    min-height: 18px;
+    margin-top: 15px;
+    color: var(--green);
+    font-size: 13px;
+}
+
+/* Form Actions */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 10px;
+
+    margin-top: 20px;
+}
+
+.cancel-button,
+.save-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+
+    padding: 11px 18px;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.cancel-button {
+    background: var(--surface-tint);
+    color: var(--text);
+}
+
+.cancel-button:hover {
+    background: var(--chip-hover);
+}
+
+.save-button {
+    background: var(--btn-bg);
+    color: var(--btn-text);
+}
+
+.save-button:hover {
+    background: var(--btn-bg-hover);
+}
+
+/* =========================================================
+   12. FOOTER
+========================================================= */
+
+.footer {
+    width: 100%;
+    margin-top: auto;
+    padding: 18px;
+
+    background: var(--footer-bg);
+    color: var(--white);
+
+    text-align: center;
+}
+
+.footer p {
+    font-size: 12px;
+}
+
+/* =========================================================
+   13. RESPONSIVE DESIGN
+========================================================= */
+
+/* Tablets and Smaller Laptops */
+
+@media (max-width: 950px) {
+
+    .main-container {
+        width: 94%;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: minmax(0, 1.5fr) minmax(230px, 1fr);
+        gap: 15px;
+    }
+
+    .reservation-section,
+    .personal-info-section {
+        padding: 18px;
+    }
+}
+
+/* Tablets and Mobile */
+
+@media (max-width: 700px) {
+
+    .main-container {
+        width: 94%;
+        margin-top: 18px;
+    }
+
+    .dashboard-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .profile-content {
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 0 20px 20px;
+    }
+
+    .profile-picture-container {
+        width: 105px;
+        height: 105px;
+        margin-top: -45px;
+    }
+
+    .profile-picture {
+        width: 105px;
+        height: 105px;
+    }
+
+    .student-basic-info {
+        min-width: 150px;
+    }
+
+    .student-basic-info h1 {
+        font-size: 20px;
+    }
+
+    .edit-profile-button {
+        margin-left: auto;
+    }
+}
+
+/* Small Mobile Screens */
+
+@media (max-width: 480px) {
+
+    .header {
+        height: 58px;
+    }
+
+    .header-profile-button {
+        width: 38px;
+        height: 38px;
+        font-size: 26px;
+    }
+
+    .profile-dropdown {
+        width: 230px;
+    }
+
+    .cover-photo {
+        height: 115px;
+    }
+
+    .profile-content {
+        align-items: flex-start;
+    }
+
+    .student-basic-info {
+        padding-top: 5px;
+    }
+
+    .student-basic-info h1 {
+        font-size: 18px;
+    }
+
+    .edit-profile-button {
+        width: 100%;
+        margin-top: 5px;
+    }
+
+    .reservation-section,
+    .personal-info-section {
+        padding: 16px;
+    }
+
+    .section-heading h2 {
+        font-size: 17px;
+    }
+
+    .table-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .table-header select {
+        width: 100%;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .form-group.full-width {
+        grid-column: auto;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .cancel-button,
+    .save-button {
+        width: 100%;
+    }
+}
+
+/* =========================================================
+   14. RESERVATION STATUS BADGES
+========================================================= */
+
+.status-badge {
+    display: inline-block;
+    padding: 4px 10px;
+
+    border-radius: 999px;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+.status-pending {
+    background: rgba(217, 144, 22, 0.15);
+    color: #b87400;
+}
+
+.status-approved {
+    background: rgba(40, 91, 138, 0.15);
+    color: var(--blue);
+}
+
+.status-ready-for-pickup {
+    background: rgba(117, 86, 184, 0.16);
+    color: var(--purple);
+}
+
+.status-completed {
+    background: rgba(35, 134, 91, 0.15);
+    color: var(--green);
+}
+
+.status-cancelled,
+.status-rejected {
+    background: rgba(199, 70, 70, 0.14);
+    color: var(--red);
+}

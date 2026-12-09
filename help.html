@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#142238">
+
+    <title>UniWear | Help &amp; Support</title>
+
+    <!-- DARK MODE INITIALIZATION -->
+    <script>
+        try {
+            const savedTheme =
+                localStorage.getItem("uniwear-dark-mode") ??
+                localStorage.getItem("uniwearDarkMode");
+
+            if (savedTheme === "true") {
+                document.documentElement.classList.add("dark-mode");
+            }
+        } catch (error) {
+            // Use default theme if localStorage is unavailable.
+        }
+    </script>
+
+    <!-- FONTS AND ICONS -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+    <link
+        rel="stylesheet"
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    >
+
+    <link
+        rel="stylesheet"
+        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    >
+
+    <!-- HOME STYLESHEET -->
+    <link rel="stylesheet" href="homeStyle.css">
+
+    <!-- HELP STYLESHEET -->
+    <link rel="stylesheet" href="helpStyle.css">
+
+</head>
+
+<body>
+
+    <!-- HEADER -->
+    <header class="header">
+
+        <div class="header-inner">
+
+            <!-- LOGO -->
+            <a href="Home.html" class="logo">
+                <span>Uni</span><b>Wear</b>
+            </a>
+
+            <!-- NAVIGATION -->
+            <nav class="navigation">
+
+                <a href="Home.html" class="nav-link">
+                    Home
+                </a>
+
+                <a href="Uniform.html" class="nav-link">
+                    Uniform
+                </a>
+
+                <a href="Reservation.html" class="nav-link">
+                    Reservations
+                </a>
+
+                <a href="About.html" class="nav-link">
+                    About
+                </a>
+
+                <a href="Contact.html" class="nav-link">
+                    Contact
+                </a>
+
+            </nav>
+
+            <!-- HEADER ACTIONS -->
+            <div class="header-actions">
+
+                <!-- DARK MODE -->
+                <label class="switch">
+
+                    <input
+                        type="checkbox"
+                        id="darkModeToggle"
+                        aria-label="Toggle dark mode"
+                    >
+
+                    <span class="slider"></span>
+
+                </label>
+
+                
+<!-- PROFILE DROPDOWN -->
+<div class="header-profile">
+
+    <button
+        type="button"
+        class="profile-button"
+        id="headerProfileButton"
+        aria-label="Open profile menu"
+        aria-haspopup="true"
+        aria-expanded="false"
+        aria-controls="profileDropdown"
+    >
+        <i class="fa-solid fa-user-circle"></i>
+    </button>
+
+    <!-- DROPDOWN MENU -->
+    <div
+        class="profile-dropdown"
+        id="profileDropdown"
+    >
+
+        <!-- STUDENT INFORMATION -->
+        <div class="dropdown-user-info">
+
+            <div class="dropdown-user-icon">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <div class="dropdown-user-details">
+
+                <strong id="headerStudentName">
+                    Student Name
+                </strong>
+
+                <span id="headerStudentEmail">
+                    student@email.com
+                </span>
+
+            </div>
+
+        </div>
+
+        <div class="dropdown-divider"></div>
+
+        <!-- MY PROFILE -->
+        <a href="profile.html" class="dropdown-item">
+            <i class="fa-solid fa-user-pen"></i>
+            <span>My Profile</span>
+        </a>
+
+        <!-- ACCOUNT SETTINGS 
+        <a href="AccountSettings.html" class="dropdown-item">
+            <i class="fa-solid fa-gear"></i>
+            <span>Account Settings</span>
+        </a>
+-->
+        <!-- HELP & SUPPORT -->
+        <a href="Help.html" class="dropdown-item active" aria-current="page">
+            <i class="fa-solid fa-circle-question"></i>
+            <span>Help &amp; Support</span>
+        </a>
+
+        <div class="dropdown-divider"></div>
+
+        <!-- LOGOUT -->
+        <button
+            type="button"
+            class="dropdown-item logout-item"
+            id="logoutButton"
+        >
+            <i class="fa-solid fa-right-from-bracket"></i>
+            <span>Logout</span>
+        </button>
+
+    </div>
+
+</div>
+
+
+            </div>
+
+        </div>
+
+    </header>
+
+
+        <!-- MAIN CONTENT -->
+    <main class="main-container help-page">
+
+        <!-- HERO + SEARCH -->
+        <section class="help-hero">
+            <h1>Help &amp; Support</h1>
+            <p>Find answers about reservations, pickup, sizes and your account.</p>
+            <form class="help-search" id="helpSearchForm" role="search">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="search" id="helpSearch" placeholder="Search for help, e.g. cancel reservation" aria-label="Search help articles" autocomplete="off">
+            </form>
+        </section>
+
+        <!-- TOPICS -->
+        <section class="section">
+            <div class="section-heading"><div><h2>Browse Topics</h2><p>Choose a topic to jump to its questions.</p></div></div>
+            <div class="help-topics">
+                <button type="button" class="help-topic" data-topic="Reservations">
+                    <span class="help-topic-icon"><i class="fa-solid fa-calendar-check"></i></span>
+                    <span><strong>Reserving</strong><small>How to reserve and track an order</small></span>
+                </button>
+                <button type="button" class="help-topic" data-topic="Pickup &amp; Payment">
+                    <span class="help-topic-icon"><i class="fa-solid fa-box-open"></i></span>
+                    <span><strong>Pickup &amp; Payment</strong><small>Claim your uniform</small></span>
+                </button>
+                <button type="button" class="help-topic" data-topic="Sizes &amp; Stock">
+                    <span class="help-topic-icon"><i class="fa-solid fa-ruler"></i></span>
+                    <span><strong>Sizes &amp; Stock</strong><small>Find the right fit</small></span>
+                </button>
+                <button type="button" class="help-topic" data-topic="Account">
+                    <span class="help-topic-icon"><i class="fa-solid fa-user-gear"></i></span>
+                    <span><strong>Account</strong><small>Profile and settings</small></span>
+                </button>
+            </div>
+        </section>
+
+        <!-- HOW IT WORKS -->
+        <section class="section">
+            <div class="section-heading"><div><h2>How Reserving Works</h2><p>Four simple steps from browsing to pickup.</p></div></div>
+            <ol class="help-steps">
+                <li><span class="help-step-num">1</span><strong>Browse</strong><p>Find your uniform on the Uniform page.</p></li>
+                <li><span class="help-step-num">2</span><strong>Reserve</strong><p>Choose a size and submit your reservation.</p></li>
+                <li><span class="help-step-num">3</span><strong>Wait for approval</strong><p>The admin reviews and approves it.</p></li>
+                <li><span class="help-step-num">4</span><strong>Pick up</strong><p>Claim it when it is Ready for Pickup.</p></li>
+            </ol>
+        </section>
+
+        <!-- FAQ -->
+        <section class="section" id="helpFaq">
+            <div class="section-heading"><div><h2>Frequently Asked Questions</h2><p id="helpResultCount">Tap a question to see the answer.</p></div></div>
+            <div class="help-faq">
+                <div class="faq-group" data-group="Reservations">
+                    <h3>Reservations</h3>
+                    <details class="faq-item">
+                        <summary>How do I reserve a uniform?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>Open the Uniform page, pick your item and size, then press Reserve. You will get a reservation ID that you can track on the Reservations page.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I reserve more than one item?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>Yes. Reserve each item separately. Every reservation has its own ID and status.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Can I cancel or change a reservation?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>You can cancel a reservation from the Reservations page while it is still Pending. To change a size, cancel it and reserve again if stock is available.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What do the reservation statuses mean?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p><b>Pending</b>: waiting for admin review. <b>Approved</b>: confirmed and stock is set aside for you. <b>Ready for Pickup</b>: you can claim it. <b>Completed</b>: picked up. <b>Cancelled</b>: cancelled by you or rejected by the admin.</p>
+                    </details>
+                </div>
+                <div class="faq-group" data-group="Pickup &amp; Payment">
+                    <h3>Pickup &amp; Payment</h3>
+                    <details class="faq-item">
+                        <summary>When can I pick up my uniform?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>Once your reservation shows Ready for Pickup, claim it at the school uniform office during office hours. Bring your reservation ID and school ID.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I pay?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>Payment is made when you pick up your uniform. The total is shown on each product card and in your reservation.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>What if I do not pick it up in time?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>Unclaimed reservations may be cancelled so the stock can go back to other students. Contact the uniform office if you need more time.</p>
+                    </details>
+                </div>
+                <div class="faq-group" data-group="Sizes &amp; Stock">
+                    <h3>Sizes &amp; Stock</h3>
+                    <details class="faq-item">
+                        <summary>How do I know which size to choose?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>Press the Size button on a product card to open the size guide with height and weight ranges. If you are between sizes, choose the larger one.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Why is a size crossed out?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>That size is out of stock. Stock is updated when reservations are approved, so check again later.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>Why do some items have no sizes?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>Headwear and accessories, such as berets and ties, are one-size items.</p>
+                    </details>
+                </div>
+                <div class="faq-group" data-group="Account">
+                    <h3>Account</h3>
+                    <details class="faq-item">
+                        <summary>My name or email looks wrong. How do I fix it?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>Open My Profile from the profile menu and update your details. Log out and back in if the old name still shows.</p>
+                    </details>
+                    <details class="faq-item">
+                        <summary>How do I switch to dark mode?<i class="fa-solid fa-chevron-down"></i></summary>
+                        <p>Use the toggle in the header. Your choice is remembered on this device.</p>
+                    </details>
+                </div>
+                <p class="faq-empty" id="faqEmpty" hidden>No results found. Try different words or send us a message below.</p>
+            </div>
+        </section>
+
+
+    </main>
+
+
+    <!-- FOOTER -->
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <!-- FOOTER BRAND -->
+            <div>
+
+                <div class="footer-logo">
+                    <span>Uni</span><b>Wear</b>
+                </div>
+
+                <p>
+                    Quality uniforms for everyone.
+                </p>
+
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div>
+
+                <h4>Quick Links</h4>
+
+                <a href="Home.html">Home</a>
+                <a href="Uniform.html">Uniforms</a>
+                <a href="Reservation.html">Reservations</a>
+                <a href="About.html">About</a>
+                <a href="Contact.html">Contact</a>
+
+            </div>
+
+            <!-- CATEGORIES -->
+            <div>
+
+                <h4>Categories</h4>
+
+                <a href="Uniform.html?category=Tops">Tops</a>
+                <a href="Uniform.html?category=Bottoms">Bottoms</a>
+                <a href="Uniform.html?category=Outerwear">Outerwear</a>
+                <a href="Uniform.html?category=Accessories">Accessories</a>
+
+            </div>
+
+            <div>
+
+                <h4>Follow Us</h4>
+
+                <div class="socials">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+            </div>
+        </div>
+
+    </footer>
+
+
+    <!-- HELP JAVASCRIPT -->
+    <script src="helpScript.js"></script>
+
+</body>
+</html>

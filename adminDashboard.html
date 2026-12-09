@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#142238">
+
+  <title>UniWear | Admin Dashboard</title>
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <!-- Dashboard Stylesheet -->
+  <link rel="stylesheet" href="adminDashboardStyle.css">
+</head>
+
+<body>
+
+<div class="dashboard" id="dashboardLayout">
+
+  <!-- SIDEBAR -->
+  <aside class="sidebar" id="sidebar">
+
+    <a href="Home.html" class="logo">
+      Uni<span>Wear</span>
+    </a>
+
+    <div class="sidebar-section-label">
+      ADMINISTRATION
+    </div>
+
+    <nav class="sidebar-nav">
+
+      <a href="#analysis" class="nav-item active">
+        <i class="fa-solid fa-chart-pie"></i>
+        <span>Analysis & Reports</span>
+      </a>
+
+      <a href="#uniformManagement" class="nav-item">
+        <i class="fa-solid fa-shirt"></i>
+        <span>Uniform Management</span>
+      </a>
+
+      <a href="#students" class="nav-item">
+        <i class="fa-solid fa-users"></i>
+        <span>Students</span>
+      </a>
+
+      <a href="#reservations" class="nav-item">
+        <i class="fa-solid fa-calendar-check"></i>
+        <span>Reservations</span>
+      </a>
+
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="menu-wrap">
+
+        <button
+          type="button"
+          class="admin-profile admin-profile-button"
+          data-menu-toggle
+          aria-haspopup="true"
+          aria-expanded="false"
+          aria-label="Open admin account menu"
+        >
+          <span class="admin-avatar">
+            <i class="fa-solid fa-user-shield"></i>
+          </span>
+
+          <span class="admin-profile-info">
+            <strong>Administrator</strong>
+            <span>System Admin</span>
+          </span>
+
+          <i class="fa-solid fa-chevron-up admin-profile-chevron"></i>
+        </button>
+
+        <div class="dropdown-panel profile-panel drop-up" data-menu-panel hidden>
+          <div class="profile-panel-head">
+            <div class="admin-avatar"><i class="fa-solid fa-user-shield"></i></div>
+            <div>
+              <strong>Administrator</strong>
+              <span>System Admin</span>
+            </div>
+          </div>
+          <div class="panel-divider"></div>
+          <button type="button" class="panel-menu-item" data-action="change-password">
+            <i class="fa-solid fa-key"></i>
+            Change Password
+          </button>
+          <button type="button" class="panel-menu-item logout-item" data-action="logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log Out
+          </button>
+        </div>
+
+      </div>
+    </div>
+
+  </aside>
+
+
+  <!-- MOBILE SIDEBAR BACKDROP -->
+  <div class="sidebar-backdrop" id="sidebarBackdrop" aria-hidden="true"></div>
+
+
+  <!-- MAIN CONTENT -->
+  <main class="main-content">
+
+    <!-- TOPBAR -->
+    <header class="topbar">
+
+      <div class="topbar-left">
+
+        <button
+          type="button"
+          class="sidebar-toggle"
+          id="sidebarToggle"
+          aria-label="Toggle sidebar"
+          aria-controls="sidebar"
+          aria-expanded="false"
+        >
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <div>
+          <div class="breadcrumb">
+            UniWear / Administration
+          </div>
+
+          <h1>Admin Dashboard</h1>
+        </div>
+
+      </div>
+
+      <div class="topbar-right">
+
+        <div class="system-status">
+          <span class="status-dot"></span>
+          System Online
+        </div>
+
+        <!-- NOTIFICATIONS: RECENT RESERVATIONS -->
+        <div class="menu-wrap" id="notificationMenu">
+
+          <button
+            type="button"
+            class="notification-button"
+            id="notificationButton"
+            data-menu-toggle
+            aria-label="Notifications"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <i class="fa-regular fa-bell"></i>
+            <span class="icon-badge" id="notificationBadge" hidden>0</span>
+          </button>
+
+          <div class="dropdown-panel" data-menu-panel hidden>
+
+            <div class="panel-head">
+              <div>
+                <strong>Recent Reservations</strong>
+                <span id="notificationSummary">No pending reservations</span>
+              </div>
+            </div>
+
+            <div class="panel-list" id="notificationList"></div>
+
+            <a href="reservationManagement.html" class="panel-foot">
+              View all reservations
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+
+          </div>
+        </div>
+
+
+        <!-- MESSAGES FROM THE CONTACT PAGE -->
+        <div class="menu-wrap" id="messageMenu">
+
+          <button
+            type="button"
+            class="notification-button"
+            id="messageButton"
+            data-menu-toggle
+            aria-label="Messages"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >
+            <i class="fa-regular fa-envelope"></i>
+            <span class="icon-badge" id="messageBadge" hidden>0</span>
+          </button>
+
+          <div class="dropdown-panel" data-menu-panel hidden>
+
+            <div class="panel-head">
+              <div>
+                <strong>Messages</strong>
+                <span id="messageSummary">No messages</span>
+              </div>
+
+              <button type="button" class="link-button" id="markAllMessages">
+                Mark all read
+              </button>
+            </div>
+
+            <div class="panel-list" id="messageList"></div>
+
+          </div>
+        </div>
+
+
+        <!-- ADMIN ACCOUNT -->
+        <div class="menu-wrap" id="profileMenu">
+
+          <button
+            type="button"
+            class="top-avatar"
+            data-menu-toggle
+            aria-label="Open admin account menu"
+            aria-haspopup="true"
+            aria-expanded="false"
+          >A</button>
+
+          <div class="dropdown-panel profile-panel" data-menu-panel hidden>
+          <div class="profile-panel-head">
+            <div class="admin-avatar"><i class="fa-solid fa-user-shield"></i></div>
+            <div>
+              <strong>Administrator</strong>
+              <span>System Admin</span>
+            </div>
+          </div>
+          <div class="panel-divider"></div>
+          <button type="button" class="panel-menu-item" data-action="change-password">
+            <i class="fa-solid fa-key"></i>
+            Change Password
+          </button>
+          <button type="button" class="panel-menu-item logout-item" data-action="logout">
+            <i class="fa-solid fa-right-from-bracket"></i>
+            Log Out
+          </button>
+        </div>
+
+        </div>
+
+      </div>
+
+    </header>
+
+
+    <!-- =========================================
+         ANALYSIS & REPORTS
+    ========================================== -->
+
+    <section id="analysis" class="page-section">
+
+      <!-- PAGE INTRO -->
+      <div class="page-intro">
+
+        <div>
+          <span class="eyebrow">
+            UNIFORM SYSTEM OVERVIEW
+          </span>
+
+          <h2>Analysis & Reports</h2>
+
+          <p>
+            Monitor your inventory, reservations, and student activity.
+          </p>
+        </div>
+
+        <a href="#uniformManagement" class="primary-button">
+          <i class="fa-solid fa-shirt"></i>
+          Manage Uniforms
+        </a>
+
+      </div>
+
+
+      <!-- QUICK STATISTICS -->
+      <div class="stats-grid">
+
+        <article class="stat-card">
+          <div class="stat-card-header">
+
+            <span>Total Products</span>
+
+            <div class="stat-icon icon-blue">
+              <i class="fa-solid fa-box"></i>
+            </div>
+
+          </div>
+
+          <h3 id="totalProducts">0</h3>
+          <p>Registered uniform products</p>
+        </article>
+
+
+        <article class="stat-card">
+          <div class="stat-card-header">
+
+            <span>Registered Students</span>
+
+            <div class="stat-icon icon-purple">
+              <i class="fa-solid fa-users"></i>
+            </div>
+
+          </div>
+
+          <h3 id="totalStudents">0</h3>
+          <p>Student accounts</p>
+        </article>
+
+
+        <article class="stat-card">
+          <div class="stat-card-header">
+
+            <span>Total Reservations</span>
+
+            <div class="stat-icon icon-orange">
+              <i class="fa-solid fa-calendar-check"></i>
+            </div>
+
+          </div>
+
+          <h3 id="totalReservations">0</h3>
+          <p>All recorded reservations</p>
+        </article>
+
+
+        <article class="stat-card">
+          <div class="stat-card-header">
+
+            <span>Pending Reservations</span>
+
+            <div class="stat-icon icon-green">
+              <i class="fa-solid fa-clock"></i>
+            </div>
+
+          </div>
+
+          <h3 id="pendingReservations">0</h3>
+          <p>Awaiting admin review</p>
+        </article>
+
+      </div>
+
+
+      <!-- SYSTEM OVERVIEW: GRAPH + ANALYSIS -->
+      <section class="panel combined-overview">
+
+        <div class="section-heading">
+
+          <div>
+            <h2>System Overview</h2>
+
+            <p>
+              Statistics and summaries of your UniWear system.
+            </p>
+          </div>
+
+          <span class="live-label">
+            <span class="live-dot"></span>
+            Live Statistics
+          </span>
+
+        </div>
+
+
+        <div class="overview-layout">
+
+          <!-- STATISTICS GRAPH -->
+          <div class="overview-chart">
+
+            <div class="overview-subheading">
+              <h3>System Statistics</h3>
+
+              <p>
+                Products, students, and reservation status.
+              </p>
+            </div>
+
+            <div class="chart-container">
+              <canvas
+                id="statisticsChart"
+                role="img"
+                aria-label="UniWear system statistics"
+              ></canvas>
+            </div>
+
+          </div>
+
+
+          <!-- ANALYSIS CARDS -->
+          <div class="overview-analysis">
+
+            <!-- INVENTORY ANALYSIS -->
+            <article class="analysis-card">
+
+              <div class="analysis-card-heading">
+
+                <div class="analysis-icon icon-blue">
+                  <i class="fa-solid fa-boxes-stacked"></i>
+                </div>
+
+                <h3>Inventory Analysis</h3>
+
+              </div>
+
+              <div id="inventoryAnalysisContent">
+                <p>Loading inventory data...</p>
+              </div>
+
+            </article>
+
+
+            <!-- RESERVATION ANALYSIS -->
+            <article class="analysis-card">
+
+              <div class="analysis-card-heading">
+
+                <div class="analysis-icon icon-orange">
+                  <i class="fa-solid fa-calendar-check"></i>
+                </div>
+
+                <h3>Reservation Analysis</h3>
+
+              </div>
+
+              <div id="reservationAnalysisContent">
+                <p>Loading reservation data...</p>
+              </div>
+
+            </article>
+
+
+            <!-- STUDENT ANALYSIS -->
+            <article class="analysis-card">
+
+              <div class="analysis-card-heading">
+
+                <div class="analysis-icon icon-purple">
+                  <i class="fa-solid fa-users"></i>
+                </div>
+
+                <h3>Student Analysis</h3>
+
+              </div>
+
+              <div id="studentAnalysisContent">
+                <p>Loading student data...</p>
+              </div>
+
+            </article>
+
+          </div>
+
+        </div>
+
+      </section>
+
+    </section>
+
+    <!-- =========================================
+         UNIFORM MANAGEMENT
+    ========================================== -->
+
+<section class="panel uniform-management-panel" id="uniformManagement">
+
+  <div class="section-heading uniform-management-heading">
+
+    <div>
+      <h2>Uniform Management</h2>
+      <p>Browse the uniforms currently registered in the system.</p>
+    </div>
+
+    <div class="uniform-header-actions">
+
+      <span class="featured-counter" title="Uniforms shown on the home page">
+        <i class="fa-solid fa-star"></i>
+        <span id="featuredCounterText">Featured 0/10</span>
+      </span>
+
+      <div class="view-toggle" role="group" aria-label="Change uniform view">
+
+        <button
+          type="button"
+          class="view-toggle-btn active"
+          data-view="grid"
+          aria-pressed="true"
+          title="Grid view"
+        >
+          <i class="fa-solid fa-table-cells-large"></i>
+          <span>Grid</span>
+        </button>
+
+        <button
+          type="button"
+          class="view-toggle-btn"
+          data-view="list"
+          aria-pressed="false"
+          title="List view"
+        >
+          <i class="fa-solid fa-list"></i>
+          <span>List</span>
+        </button>
+
+      </div>
+
+      <button
+        type="button"
+        class="add-uniform-button"
+        id="openAddUniform"
+      >
+        <i class="fa-solid fa-plus"></i>
+        Add Uniform
+      </button>
+
+    </div>
+
+  </div>
+
+  <div class="uniform-list-container">
+
+    <div class="uniform-list" id="uniformList">
+
+      <div class="uniform-empty-state">
+        <i class="fa-solid fa-shirt"></i>
+        <p>Loading uniforms...</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</section>
+
+    <!-- =========================================
+         STUDENT MANAGEMENT
+    ========================================== -->
+
+    <section id="students" class="panel page-section">
+
+      <div class="section-heading">
+
+        <div>
+          <span class="eyebrow">STUDENT RECORDS</span>
+
+          <h2>Student Management</h2>
+
+          <p>
+            Review and manage registered student accounts.
+          </p>
+        </div>
+
+        <a
+          href="studentManagement.html"
+          class="primary-button"
+        >
+          <i class="fa-solid fa-users"></i>
+          View All Students
+        </a>
+
+      </div>
+
+
+      <!-- STUDENT SEARCH AND FILTER -->
+      <div class="table-toolbar">
+
+        <label class="search-box" for="studentSearch">
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="search"
+            id="studentSearch"
+            placeholder="Search students..."
+            autocomplete="off"
+          >
+        </label>
+
+
+        <label class="filter-control" for="studentStatusFilter">
+
+          <span class="sr-only">
+            Filter student status
+          </span>
+
+          <select id="studentStatusFilter">
+            <option value="">All statuses</option>
+            <option value="Active">Active</option>
+            <option value="Inactive">Inactive</option>
+          </select>
+
+        </label>
+
+      </div>
+
+
+      <!-- STUDENT TABLE -->
+      <div class="table-wrapper">
+
+        <table class="admin-table">
+
+          <thead>
+            <tr>
+              <th>Student</th>
+              <th>Student ID</th>
+              <th>Email</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+
+          <tbody id="studentTableBody">
+            <tr>
+              <td colspan="5">
+                Loading students...
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <div class="table-footer">
+        <span id="studentCount">
+          Showing 0 students
+        </span>
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         RECENT RESERVATIONS
+    ========================================== -->
+
+    <section id="reservations" class="panel page-section">
+
+      <div class="section-heading reservation-heading">
+
+        <div>
+          <span class="eyebrow">LATEST ACTIVITY</span>
+
+          <h2>Recent Reservations</h2>
+
+          <p>
+            Showing the five most recent reservation records.
+          </p>
+        </div>
+
+        <a
+          href="reservationManagement.html"
+          class="primary-button"
+        >
+          <i class="fa-solid fa-list"></i>
+          View All Reservations
+        </a>
+
+      </div>
+
+
+      <!-- RESERVATION SEARCH AND FILTER -->
+      <div class="table-toolbar">
+
+        <label class="search-box" for="reservationSearch">
+          <i class="fa-solid fa-magnifying-glass"></i>
+
+          <input
+            type="search"
+            id="reservationSearch"
+            placeholder="Search reservations..."
+            autocomplete="off"
+          >
+        </label>
+
+
+        <label class="filter-control" for="reservationStatusFilter">
+
+          <span class="sr-only">
+            Filter reservation status
+          </span>
+
+          <select id="reservationStatusFilter">
+            <option value="">All statuses</option>
+            <option value="Pending">Pending</option>
+            <option value="Approved">Approved</option>
+            <option value="Ready for Pickup">Ready for Pickup</option>
+            <option value="Completed">Completed</option>
+            <option value="Cancelled">Cancelled</option>
+            <option value="Rejected">Rejected</option>
+          </select>
+
+        </label>
+
+      </div>
+
+
+      <!-- RESERVATION TABLE -->
+      <div class="table-wrapper">
+
+        <table class="admin-table">
+
+          <thead>
+            <tr>
+              <th>Reservation ID</th>
+              <th>Student</th>
+              <th>Uniform</th>
+              <th>Size</th>
+              <th>Quantity</th>
+              <th>Date</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+
+          <tbody id="reservationTableBody">
+            <tr>
+              <td colspan="8">
+                Loading reservations...
+              </td>
+            </tr>
+          </tbody>
+
+        </table>
+
+      </div>
+
+
+      <div class="table-footer">
+        <span id="reservationCount">
+          Showing 0 recent reservations
+        </span>
+      </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+    <footer class="dashboard-footer">
+
+      <p>
+        © 2026 UniWear. Admin Dashboard.
+      </p>
+
+      <span>
+        Uniform Reservation Management System
+      </span>
+
+    </footer>
+
+  </main>
+
+</div>
+
+
+<!-- =========================================
+     CHANGE PASSWORD MODAL
+========================================== -->
+
+<div class="modal-overlay" id="passwordDialog" hidden>
+
+  <div class="modal-content">
+
+    <button type="button" class="modal-close" data-close-dialog aria-label="Close dialog">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="dialog-icon">
+      <i class="fa-solid fa-key"></i>
+    </div>
+
+    <h2>Change Password</h2>
+    <p>Choose a new password for the administrator account.</p>
+
+    <form id="passwordForm" class="dialog-form" novalidate autocomplete="off">
+
+      <div class="form-group">
+        <label for="currentPassword">Current password</label>
+        <input type="password" id="currentPassword" autocomplete="current-password">
+      </div>
+
+      <div class="form-group">
+        <label for="newPassword">New password</label>
+        <input type="password" id="newPassword" autocomplete="new-password">
+        <small class="field-hint">At least 8 characters, with a letter and a number.</small>
+      </div>
+
+      <div class="form-group">
+        <label for="confirmPassword">Confirm new password</label>
+        <input type="password" id="confirmPassword" autocomplete="new-password">
+      </div>
+
+      <label class="check-row">
+        <input type="checkbox" id="showPasswords">
+        Show passwords
+      </label>
+
+      <p class="field-hint" id="passwordHint" hidden></p>
+      <p class="form-error" id="passwordError" role="alert" hidden></p>
+
+      <div class="form-actions">
+        <button type="button" class="secondary-button" data-close-dialog>Cancel</button>
+        <button type="submit" class="primary-button">Update Password</button>
+      </div>
+
+    </form>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================
+     MESSAGE DETAILS MODAL
+========================================== -->
+
+<div class="modal-overlay" id="messageDialog" hidden>
+
+  <div class="modal-content">
+
+    <button type="button" class="modal-close" data-close-dialog aria-label="Close dialog">
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <h2 id="messageDialogSubject">Message</h2>
+    <p id="messageDialogMeta"></p>
+
+    <div class="message-body" id="messageDialogBody"></div>
+
+    <div class="form-actions">
+      <button type="button" class="danger-button" id="deleteMessageButton">
+        <i class="fa-solid fa-trash"></i>
+        Delete
+      </button>
+
+      <a class="primary-button" id="replyMessageLink" href="#">
+        <i class="fa-solid fa-reply"></i>
+        Reply by Email
+      </a>
+
+      <button type="button" class="secondary-button" data-close-dialog>Close</button>
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================
+     RECORD DETAILS MODAL
+========================================== -->
+
+<div class="modal-overlay" id="recordDialog" hidden>
+
+  <div class="modal-content">
+
+    <button
+      type="button"
+      id="closeDialog"
+      class="modal-close"
+      aria-label="Close dialog"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div id="dialogContent"></div>
+
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="cancelDialog"
+      >
+        Close
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- =========================================
+     DELETE CONFIRMATION MODAL
+========================================== -->
+
+<div
+  class="modal-overlay"
+  id="confirmDeleteDialog"
+  hidden
+>
+
+  <div class="modal-content">
+
+    <button
+      type="button"
+      id="closeConfirmDialog"
+      class="modal-close"
+      aria-label="Close dialog"
+    >
+      <i class="fa-solid fa-xmark"></i>
+    </button>
+
+    <div class="delete-icon">
+      <i class="fa-solid fa-trash"></i>
+    </div>
+
+    <h2>Delete Record?</h2>
+
+    <p>
+      Are you sure you want to delete this record?
+      This action cannot be undone.
+    </p>
+
+    <div class="form-actions">
+
+      <button
+        type="button"
+        class="secondary-button"
+        id="cancelDelete"
+      >
+        Cancel
+      </button>
+
+      <button
+        type="button"
+        class="danger-button"
+        id="confirmDelete"
+      >
+        Delete
+      </button>
+
+    </div>
+
+  </div>
+
+</div>
+
+
+<!-- DASHBOARD JAVASCRIPT -->
+<script src="adminDashboardScript.js" defer></script>
+
+</body>
+</html>

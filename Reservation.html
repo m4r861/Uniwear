@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <script>
+      try {
+        const savedTheme = localStorage.getItem("uniwear-dark-mode") ??
+          localStorage.getItem("uniwearDarkMode");
+        if (savedTheme === "true") {
+          document.documentElement.classList.add("dark-mode");
+        }
+      } catch (error) {
+        // Keep the default theme if storage is unavailable.
+      }
+    </script>
+
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="reservationStyle.css" />
+    <title>Uniwear | Reservation</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="Home.html" class="logo"> <span>Uni</span><b>Wear</b> </a>
+
+        <nav class="navigation">
+          <a href="Home.html" class="nav-link">Home</a>
+          <a href="Uniform.html" class="nav-link">Uniform</a>
+          <a href="Reservation.html" class="nav-link active">Reservations</a>
+          <a href="About.html" class="nav-link">About</a>
+          <a href="Contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+
+          <label class="switch">
+            <input type="checkbox" id="darkModeToggle"/>
+            <span class="slider"></span>
+          </label>
+
+          <div class="header-profile">
+
+                    <button
+                        class="profile-button"
+                        id="headerProfileButton"
+                        type="button"
+                        aria-label="Open profile menu"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileDropdown"
+                    >
+                        <i class="fa-solid fa-user-circle"
+                           aria-hidden="true"></i>
+                    </button>
+
+                    <div
+                        class="profile-dropdown"
+                        id="profileDropdown"
+                        aria-hidden="true"
+                        aria-label="Student profile menu"
+                    >
+
+                        <div class="dropdown-user-info">
+
+                            <div class="dropdown-user-icon"
+                                 aria-hidden="true">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <div class="dropdown-user-details">
+                                <strong id="headerStudentName">
+                                    Student
+                                </strong>
+
+                                <span id="headerStudentEmail">
+                                    student@gmail.com
+                                </span>
+                            </div>
+
+                        </div>
+
+                        <div class="dropdown-divider"
+                             aria-hidden="true"></div>
+
+                        <!-- MY PROFILE -->
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fa-solid fa-user-pen"></i>
+                            <span>My Profile</span>
+                        </a>
+
+
+                        <!-- HELP & SUPPORT -->
+                        <a href="Help.html" class="dropdown-item">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <span>Help &amp; Support</span>
+                        </a>
+
+                        <div class="dropdown-divider"
+                             aria-hidden="true"></div>
+
+                        <button
+                            class="dropdown-item logout-item"
+                            id="logoutButton"
+                            type="button"
+                        >
+                            <i class="fa-solid fa-right-from-bracket"
+                               aria-hidden="true"></i>
+                            <span>Logout</span>
+                        </button>
+
+                    </div>
+                </div>
+            </div>
+      </div>
+    </header>
+
+    <!-- ================= MAIN ================= -->
+
+    <main class="reservation-container">
+      <!-- PAGE TITLE -->
+
+      <section class="page-heading">
+        <div>
+          <span class="eyebrow"> UNIFORM RESERVATION </span>
+
+          <h1>My Reservations</h1>
+
+          <p>Review and manage the uniforms you've reserved.</p>
+        </div>
+
+        <a href="Uniform.html" class="shop-btn">
+          <i class="fa-solid fa-shirt"></i>
+          Browse Uniforms
+        </a>
+      </section>
+
+      <!-- STATUS CARDS -->
+
+      <section class="reservation-stats">
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-regular fa-clock"></i>
+          </div>
+
+          <div>
+            <span>Pending</span>
+            <strong>0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-circle-check"></i>
+          </div>
+
+          <div>
+            <span>Confirmed</span>
+            <strong>0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-box"></i>
+          </div>
+
+          <div>
+            <span>Ready for Pickup</span>
+            <strong>0</strong>
+          </div>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">
+            <i class="fa-solid fa-list-check"></i>
+          </div>
+
+          <div>
+            <span>Total</span>
+            <strong>0</strong>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESERVATION CONTENT -->
+
+      <section class="reservation-layout">
+        <!-- LEFT SIDE -->
+
+        <div class="reservation-list">
+          <div class="section-header">
+            <div>
+              <h2>Current Reservations</h2>
+
+              <p>Your recently reserved uniforms</p>
+            </div>
+
+            <select class="status-filter">
+              <option>All Reservations</option>
+
+              <option>Pending</option>
+
+              <option>Confirmed</option>
+
+              <option>Ready for Pickup</option>
+            </select>
+          </div>
+
+          <!-- RESERVATION CARD -->
+
+          <!-- RESERVATION CARD -->
+
+          <!-- EMPTY STATE -->
+
+          <div class="empty-reservation" id="emptyReservation">
+            <div class="empty-icon">
+              <i class="fa-regular fa-calendar"></i>
+            </div>
+
+            <h3>Looking for more uniforms?</h3>
+
+            <p>
+              Browse our collection and reserve your school uniform before
+              stocks run out.
+            </p>
+
+            <a href="Uniform.html" class="primary-btn">
+              Browse Uniforms
+              <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- RIGHT SIDE -->
+
+        <aside class="reservation-summary">
+          <div class="summary-card">
+            <h2>Reservation Summary</h2>
+
+            <p class="summary-subtitle">Your reservation information</p>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-row">
+              <span> Total Items </span>
+
+              <strong> 2 </strong>
+            </div>
+
+            <div class="summary-row">
+              <span> Pending </span>
+
+              <strong> 1 </strong>
+            </div>
+
+            <div class="summary-row">
+              <span> Confirmed </span>
+
+              <strong> 1 </strong>
+            </div>
+
+            <div class="summary-divider"></div>
+
+            <div class="summary-total">
+              <span> Estimated Total </span>
+
+              <strong> ₱0.00 </strong>
+            </div>
+
+            <div class="pickup-box">
+              <div class="pickup-icon">
+                <i class="fa-solid fa-location-dot"></i>
+              </div>
+
+              <div>
+                <strong> Pickup Location </strong>
+
+                <p>STI College Dasmarinas | Annex Building</p>
+
+                <p class="pickup-next" id="nextPickupDate">
+                  No pickup date scheduled yet
+                </p>
+              </div>
+            </div>
+
+            <button class="primary-full-btn">
+              <i class="fa-solid fa-calendar-check"></i>
+
+              View Reservation History
+            </button>
+          </div>
+
+          <!-- HELP CARD -->
+
+          <div class="help-card">
+            <div class="help-icon">
+              <i class="fa-regular fa-circle-question"></i>
+            </div>
+
+            <div>
+              <h3>Need help?</h3>
+
+              <p>Have questions about your reservation?</p>
+
+              <a href="#">
+                Contact us
+                <i class="fa-solid fa-arrow-right"></i>
+              </a>
+            </div>
+          </div>
+        </aside>
+      </section>
+    </main>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer class="footer">
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <div class="footer-logo"><span>Uni</span><b>Wear</b></div>
+      <p>Quality uniforms for every student.</p>
+
+    </div>
+
+    <div class="footer-column">
+      <h4>Quick Links</h4>
+      <a href="Home.html">Home</a>
+      <a href="Uniform.html">Uniforms</a>
+      <a href="Reservation.html">Reservations</a>
+      <a href="About.html">About</a>
+      <a href="Contact.html">Contact</a>
+    </div>
+
+    <div class="footer-column">
+      <h4>Categories</h4>
+      <a href="Uniform.html">Tops</a>
+      <a href="Uniform.html">Bottoms</a>
+      <a href="Uniform.html">Outerwear</a>
+      <a href="Uniform.html">Accessories</a>
+    </div>
+
+
+    <div>
+            <h4>Follow Us</h4>
+
+            <div class="socials">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                </div>
+        </div>
+    
+  </div>
+
+  <div class="footer-bottom">
+    <span>© 2026 UniWear. All rights reserved.</span>
+    <span>STI College Dasmarinas | Annex Building</span>
+  </div>
+</footer>
+
+    <script src="reservationScript.js" defer></script>
+  </body>
+</html>

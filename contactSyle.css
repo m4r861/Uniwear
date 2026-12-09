@@ -1,0 +1,1552 @@
+/* =========================================================
+   UNIWEAR — CONTACT PAGE
+   REFACTORED COMPLETE STYLESHEET
+   Responsive | Light Mode | Dark Mode
+
+   Uses the same theme as the Home, Uniform, About and
+   Reservation pages. Every color comes from the variables in
+   sections 1 and 2, and dark mode works by swapping those
+   variables, so no component needs its own dark-mode rules.
+========================================================= */
+
+
+/* =========================================================
+   1. GLOBAL THEME VARIABLES (LIGHT MODE)
+========================================================= */
+
+:root {
+    color-scheme: light;
+
+    /* Brand */
+    --navy: #0b2238;
+    --navy-light: #123653;
+
+    --blue: #285b8a;
+    --blue-dark: #204b72;
+    --blue-light: #eaf2fb;
+
+    --yellow: #ffc400;
+    --yellow-hover: #ffd447;
+
+    /* Status colors */
+    --purple: #7556b8;
+    --orange: #d8872b;
+    --green: #23865b;
+    --red: #c74646;
+
+    /* Text and borders */
+    --text: #193653;
+    --muted: #718096;
+    --border: #e1e8f0;
+
+    --heading: #0b2238;
+    --link: #285b8a;
+    --icon: #0b2238;
+
+    /* Surfaces */
+    --background: #f4f7fb;
+    --white: #ffffff;
+
+    --surface: #ffffff;
+    --surface-soft: #f5faff;
+    --surface-tint: #eaf2fb;
+
+    --header-bg: #ffffff;
+
+    --hero-from: #eaf2fb;
+    --hero-to: #f5faff;
+
+    /* Buttons and controls */
+    --btn-bg: #0b2238;
+    --btn-bg-hover: #123653;
+    --btn-text: #ffffff;
+
+    --switch-off: #d0d5da;
+    --switch-on: #0b2238;
+
+    --focus-ring: rgba(40, 91, 138, 0.16);
+
+    /* Profile dropdown */
+    --dropdown-hover: #f1f5fa;
+    --dropdown-shadow: 0 8px 24px rgba(15, 35, 60, 0.13);
+
+    --danger: #e53935;
+    --danger-hover: #d32f2f;
+    --danger-soft: #fff0f0;
+
+    /* Footer */
+    --footer-bg: #0b2238;
+    --footer-text: #c1ccd7;
+    --footer-border: rgba(255, 255, 255, 0.12);
+    --footer-muted: rgba(255, 255, 255, 0.65);
+
+    /* Shape and motion */
+    --shadow: 0 5px 20px rgba(11, 34, 56, 0.055);
+    --shadow-hover: 0 12px 28px rgba(11, 34, 56, 0.1);
+
+    --radius: 14px;
+    --radius-sm: 9px;
+    --radius-lg: 18px;
+
+    --transition: 0.2s ease;
+
+    --content-width: 1180px;
+}
+
+
+/* =========================================================
+   2. DARK MODE VARIABLES
+========================================================= */
+
+html.dark-mode {
+    color-scheme: dark;
+
+    --navy: #050e17;
+    --navy-light: #123653;
+
+    --blue: #83c2ff;
+    --blue-dark: #acd7ff;
+    --blue-light: #172f45;
+
+    --text: #e5eef8;
+    --muted: #a5b7ca;
+    --border: #294258;
+
+    --heading: #e5eef8;
+    --link: #ffc400;
+    --icon: #d6e4f2;
+
+    --background: #07121d;
+    --white: #102337;
+
+    --surface: #102337;
+    --surface-soft: #0d2031;
+    --surface-tint: #16314b;
+
+    --header-bg: #0a1a2a;
+
+    --hero-from: #112a41;
+    --hero-to: #0b1d2e;
+
+    --btn-bg: #285b8a;
+    --btn-bg-hover: #3472a8;
+    --btn-text: #ffffff;
+
+    --switch-off: #ffc400;
+    --switch-on: #2a4560;
+
+    --focus-ring: rgba(131, 194, 255, 0.24);
+
+    --dropdown-hover: #16314b;
+    --dropdown-shadow: 0 12px 30px rgba(0, 0, 0, 0.38);
+
+    --danger: #ff7777;
+    --danger-hover: #ff7777;
+    --danger-soft: rgba(255, 119, 119, 0.1);
+
+    --footer-bg: #0a1a2a;
+
+    --shadow: 0 8px 26px rgba(0, 0, 0, 0.22);
+    --shadow-hover: 0 14px 32px rgba(0, 0, 0, 0.3);
+}
+
+
+/* =========================================================
+   3. RESET AND GLOBAL STYLES
+========================================================= */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    min-width: 320px;
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    min-height: 100vh;
+
+    overflow-x: hidden;
+
+    font-family: "Poppins", Arial, sans-serif;
+    font-size: 14px;
+    line-height: 1.6;
+
+    color: var(--text);
+    background: var(--background);
+
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition);
+}
+
+img,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button,
+a,
+input,
+label {
+    -webkit-tap-highlight-color: transparent;
+}
+
+button,
+select {
+    cursor: pointer;
+}
+
+a {
+    color: inherit;
+}
+
+::selection {
+    color: var(--navy);
+    background: var(--yellow);
+}
+
+:focus-visible {
+    outline: 3px solid var(--blue);
+    outline-offset: 3px;
+}
+
+
+/* =========================================================
+   4. HEADER
+========================================================= */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 2000;
+
+    height: 66px;
+
+    background: var(--header-bg);
+    border-bottom: 1px solid var(--border);
+
+    transition:
+        background-color var(--transition),
+        border-color var(--transition);
+}
+
+.header-inner {
+    width: min(1170px, calc(100% - 40px));
+    height: 100%;
+
+    margin: auto;
+
+    display: flex;
+    align-items: center;
+}
+
+
+/* LOGO */
+
+.logo {
+    flex-shrink: 0;
+
+    color: var(--heading);
+
+    font-size: 28px;
+    font-weight: 700;
+    letter-spacing: -1.5px;
+
+    text-decoration: none;
+}
+
+.logo b {
+    color: var(--yellow);
+    font-weight: 500;
+}
+
+
+/* =========================================================
+   5. NAVIGATION
+========================================================= */
+
+.navigation {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+
+    margin-left: auto;
+    margin-right: 32px;
+}
+
+.nav-link {
+    position: relative;
+
+    padding: 25px 0;
+
+    color: var(--heading);
+
+    font-size: 13px;
+    font-weight: 600;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition: color var(--transition);
+}
+
+.nav-link:hover {
+    color: var(--link);
+}
+
+.nav-link.active::after {
+    content: "";
+
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+
+    height: 3px;
+
+    background: var(--yellow);
+}
+
+html.dark-mode .nav-link:hover,
+html.dark-mode .nav-link.active {
+    color: var(--yellow);
+}
+
+
+/* =========================================================
+   6. HEADER ACTIONS
+========================================================= */
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   7. PROFILE DROPDOWN
+========================================================= */
+
+.header-profile {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+
+    flex-shrink: 0;
+}
+
+
+/* PROFILE BUTTON */
+
+.profile-button {
+    width: 42px;
+    height: 42px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+    color: var(--heading);
+
+    font-size: 25px;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition),
+        transform var(--transition);
+}
+
+.profile-button:hover {
+    background: var(--surface-tint);
+}
+
+.profile-button:active {
+    transform: scale(0.95);
+}
+
+.profile-button:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 3px;
+}
+
+
+/* DROPDOWN PANEL */
+
+.profile-dropdown {
+    position: absolute;
+
+    top: calc(100% + 8px);
+    right: 0;
+
+    z-index: 2100;
+
+    width: 245px;
+    padding: 10px;
+
+    background: var(--surface);
+    color: var(--text);
+
+    border: 1px solid var(--border);
+    border-radius: 17px;
+
+    box-shadow: var(--dropdown-shadow);
+
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+
+    transform: translateY(7px);
+    transform-origin: top right;
+
+    transition:
+        opacity 0.2s ease,
+        visibility 0.2s ease,
+        transform 0.2s ease;
+}
+
+.profile-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+
+    transform: translateY(0);
+}
+
+.profile-dropdown[hidden] {
+    display: none !important;
+}
+
+
+/* STUDENT INFORMATION */
+
+.dropdown-user-info {
+    display: flex;
+    align-items: center;
+    gap: 11px;
+
+    padding: 10px 10px 17px;
+    margin-bottom: 8px;
+
+    border-bottom: 1px solid var(--border);
+}
+
+.dropdown-user-icon {
+    width: 40px;
+    height: 40px;
+    min-width: 40px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 50%;
+
+    background: var(--surface-tint);
+    color: var(--heading);
+
+    font-size: 17px;
+}
+
+.dropdown-user-details {
+    min-width: 0;
+
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.dropdown-user-details strong {
+    color: var(--heading);
+
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+.dropdown-user-details span {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.4;
+
+    overflow-wrap: anywhere;
+}
+
+
+/* DROPDOWN ITEMS */
+
+.profile-dropdown .dropdown-item {
+    width: 100%;
+    min-height: 39px;
+
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 9px 11px;
+    margin: 2px 0;
+
+    border: none;
+    border-radius: 7px;
+
+    background: transparent;
+    color: var(--text);
+
+    text-align: left;
+    text-decoration: none;
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 400;
+
+    cursor: pointer;
+
+    transition:
+        background var(--transition),
+        color var(--transition);
+}
+
+.profile-dropdown .dropdown-item i {
+    width: 15px;
+    min-width: 15px;
+
+    color: var(--text);
+
+    font-size: 14px;
+    text-align: center;
+}
+
+.profile-dropdown .dropdown-item:hover {
+    background: var(--dropdown-hover);
+    color: var(--heading);
+}
+
+.profile-dropdown .dropdown-item:hover i {
+    color: var(--heading);
+}
+
+.profile-dropdown .dropdown-item:focus-visible {
+    outline: 2px solid var(--blue);
+    outline-offset: 1px;
+}
+
+.profile-dropdown .dropdown-divider {
+    height: 1px;
+
+    margin: 8px 4px;
+
+    border: none;
+
+    background: var(--border);
+}
+
+
+/* LOGOUT */
+
+.profile-dropdown .dropdown-item.logout-item,
+.profile-dropdown .dropdown-item.logout-item i {
+    color: var(--danger);
+}
+
+.profile-dropdown .dropdown-item.logout-item:hover {
+    background: var(--danger-soft);
+}
+
+.profile-dropdown .dropdown-item.logout-item:hover,
+.profile-dropdown .dropdown-item.logout-item:hover i {
+    color: var(--danger-hover);
+}
+
+
+/* =========================================================
+   8. DARK MODE SWITCH
+========================================================= */
+
+.switch {
+    position: relative;
+
+    display: inline-block;
+
+    width: 40px;
+    height: 22px;
+
+    flex-shrink: 0;
+}
+
+.switch input {
+    position: absolute;
+
+    width: 0;
+    height: 0;
+
+    opacity: 0;
+}
+
+.slider {
+    position: absolute;
+    inset: 0;
+
+    background: var(--yellow);
+
+    border-radius: 30px;
+
+    cursor: pointer;
+
+    transition: background var(--transition);
+}
+
+.slider::before {
+    content: "";
+
+    position: absolute;
+
+    top: 2px;
+    left: 2px;
+
+    width: 18px;
+    height: 18px;
+
+    background: #ffffff;
+
+    border-radius: 50%;
+
+    transition: transform 0.3s ease;
+}
+
+.switch input:checked + .slider {
+    background: var(--switch-on);
+}
+
+.switch input:checked + .slider::before {
+    transform: translateX(18px);
+}
+
+.switch input:focus-visible + .slider {
+    outline: 2px solid var(--yellow);
+    outline-offset: 2px;
+}
+
+
+/* =========================================================
+   9. CONTACT HERO
+========================================================= */
+
+.contact-hero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    min-height: 300px;
+    padding: 65px 20px;
+
+    text-align: center;
+
+    background: linear-gradient(
+        135deg,
+        var(--hero-from),
+        var(--hero-to)
+    );
+
+    border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+    width: min(720px, 100%);
+}
+
+.hero-label,
+.section-label {
+    display: inline-block;
+    margin-bottom: 10px;
+
+    color: var(--blue);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.hero-content h1 {
+    margin-bottom: 14px;
+
+    color: var(--heading);
+
+    font-size: clamp(30px, 5vw, 46px);
+    font-weight: 700;
+    line-height: 1.12;
+    letter-spacing: -1.2px;
+
+    text-wrap: balance;
+}
+
+.hero-content p {
+    max-width: 610px;
+    margin-inline: auto;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   10. CONTACT SECTION
+========================================================= */
+
+.contact-section {
+    padding: 76px 0;
+}
+
+.contact-container {
+    display: grid;
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+    gap: clamp(35px, 5vw, 60px);
+
+    width: min(var(--content-width), calc(100% - 40px));
+    margin-inline: auto;
+}
+
+.contact-information {
+    min-width: 0;
+    padding-top: 8px;
+}
+
+.contact-information h2,
+.form-header h2 {
+    margin-bottom: 12px;
+
+    color: var(--heading);
+
+    font-size: 26px;
+    font-weight: 700;
+    line-height: 1.3;
+    letter-spacing: -0.4px;
+}
+
+.contact-description {
+    max-width: 450px;
+    margin-bottom: 30px;
+
+    color: var(--muted);
+
+    font-size: 13px;
+    line-height: 1.9;
+}
+
+
+/* =========================================================
+   11. CONTACT DETAILS
+========================================================= */
+
+.contact-details {
+    display: flex;
+    flex-direction: column;
+    gap: 22px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+
+    min-width: 0;
+}
+
+.contact-icon {
+    display: flex;
+    flex-shrink: 0;
+    align-items: center;
+    justify-content: center;
+
+    width: 44px;
+    height: 44px;
+
+    border-radius: 11px;
+
+    background: var(--surface-tint);
+    color: var(--blue);
+
+    font-size: 17px;
+
+    transition:
+        transform 250ms ease,
+        background-color var(--transition),
+        color var(--transition);
+}
+
+.contact-item:hover .contact-icon {
+    transform: translateY(-3px) scale(1.05);
+
+    background: var(--btn-bg);
+    color: var(--btn-text);
+}
+
+.contact-item > div:last-child {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+
+    min-width: 0;
+}
+
+.contact-item span {
+    color: var(--muted);
+
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+}
+
+.contact-item a,
+.contact-item p {
+    margin-top: 3px;
+
+    color: var(--text);
+
+    font-size: 13px;
+    line-height: 1.7;
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+}
+
+.contact-item a {
+    transition: color var(--transition);
+}
+
+.contact-item a:hover {
+    color: var(--link);
+}
+
+
+/* =========================================================
+   12. CONTACT FORM CARD
+========================================================= */
+
+.contact-form-card {
+    min-width: 0;
+    padding: 32px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-lg);
+
+    box-shadow: var(--shadow);
+
+    transition:
+        background-color var(--transition),
+        border-color 250ms ease,
+        box-shadow 250ms ease;
+}
+
+.contact-form-card:focus-within {
+    border-color: var(--blue);
+
+    box-shadow: var(--shadow-hover);
+}
+
+.form-header {
+    margin-bottom: 25px;
+}
+
+.form-header p {
+    color: var(--muted);
+
+    font-size: 12px;
+    line-height: 1.7;
+}
+
+
+/* =========================================================
+   13. FORM FIELDS
+========================================================= */
+
+.form-group {
+    min-width: 0;
+    margin-bottom: 19px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 7px;
+
+    color: var(--heading);
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: color var(--transition);
+}
+
+.form-group:focus-within label {
+    color: var(--blue);
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    display: block;
+    width: 100%;
+    min-width: 0;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    outline: none;
+
+    background: var(--surface-soft);
+    color: var(--text);
+
+    font-family: inherit;
+    font-size: 12px;
+    line-height: 1.5;
+
+    transition:
+        border-color var(--transition),
+        box-shadow var(--transition),
+        background-color var(--transition);
+}
+
+.form-group input,
+.form-group select {
+    height: 46px;
+    padding: 0 13px;
+}
+
+.form-group textarea {
+    min-height: 135px;
+    padding: 12px 13px;
+
+    resize: vertical;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--blue);
+
+    box-shadow: 0 0 0 3px var(--focus-ring);
+}
+
+.form-group input:disabled,
+.form-group select:disabled,
+.form-group textarea:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+}
+
+
+/* PLACEHOLDERS AND SELECT OPTIONS */
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--muted);
+    opacity: 1;
+}
+
+.form-group select:required:invalid {
+    color: var(--muted);
+}
+
+.form-group select:required:valid {
+    color: var(--text);
+}
+
+.form-group select option {
+    background: var(--surface);
+    color: var(--text);
+}
+
+.form-group select option:disabled {
+    color: var(--muted);
+}
+
+
+/* VALIDATION */
+
+.form-group.has-error input,
+.form-group.has-error select,
+.form-group.has-error textarea {
+    border-color: var(--danger);
+}
+
+.form-error {
+    display: block;
+    min-height: 16px;
+    margin-top: 5px;
+
+    color: var(--danger);
+
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+
+/* MESSAGE CHARACTER COUNTER */
+
+.message-bottom {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+
+#characterCount {
+    flex-shrink: 0;
+    padding-top: 4px;
+
+    color: var(--muted);
+
+    font-size: 10px;
+}
+
+
+/* =========================================================
+   14. SUBMIT BUTTON
+========================================================= */
+
+.submit-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    width: 100%;
+    min-height: 47px;
+    margin-top: 6px;
+    padding: 12px 18px;
+
+    border: none;
+    border-radius: var(--radius-sm);
+
+    background: var(--btn-bg);
+    color: var(--btn-text);
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 700;
+
+    cursor: pointer;
+
+    transition:
+        background-color var(--transition),
+        color var(--transition),
+        transform var(--transition),
+        box-shadow var(--transition);
+}
+
+.submit-button:hover {
+    background: var(--btn-bg-hover);
+
+    transform: translateY(-2px);
+
+    box-shadow: var(--shadow-hover);
+}
+
+.submit-button:active {
+    transform: translateY(0);
+
+    box-shadow: none;
+}
+
+.submit-button:disabled {
+    cursor: not-allowed;
+    opacity: 0.65;
+
+    transform: none;
+    box-shadow: none;
+}
+
+.submit-button i {
+    font-size: 11px;
+
+    transition: transform var(--transition);
+}
+
+.submit-button:hover i {
+    transform: translateX(3px);
+}
+
+
+/* =========================================================
+   15. SUCCESS MESSAGE
+========================================================= */
+
+.success-message {
+    display: none;
+    align-items: flex-start;
+    gap: 11px;
+
+    margin-top: 18px;
+    padding: 14px;
+
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+
+    background: var(--surface-soft);
+}
+
+.success-message.show {
+    display: flex;
+
+    animation: successMessageIn 0.3s ease both;
+}
+
+.success-message > i {
+    margin-top: 2px;
+
+    color: var(--blue);
+
+    font-size: 17px;
+}
+
+.success-message div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+
+.success-message strong {
+    color: var(--heading);
+
+    font-size: 12px;
+}
+
+.success-message span {
+    color: var(--muted);
+
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+@keyframes successMessageIn {
+    from {
+        opacity: 0;
+        transform: translateY(6px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   16. FOOTER
+========================================================= */
+
+.footer {
+    margin-top: 30px;
+
+    color: #ffffff;
+    background: var(--footer-bg);
+}
+
+.footer-inner {
+    display: grid;
+
+    grid-template-columns: 2fr 1fr 1fr 1fr 1fr;
+    gap: 40px;
+
+    width: min(1170px, calc(100% - 40px));
+
+    margin: auto;
+    padding: 28px 0;
+}
+
+
+/* FOOTER LOGO */
+
+.footer-logo {
+    color: #ffffff;
+
+    font-size: 22px;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.footer-logo span {
+    color: #ffffff;
+}
+
+.footer-logo b {
+    color: var(--yellow);
+}
+
+
+/* FOOTER TEXT */
+
+.footer-inner p {
+    margin-top: 8px;
+
+    color: var(--footer-text);
+
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.footer-inner h4 {
+    margin-bottom: 11px;
+
+    color: #ffffff;
+
+    font-size: 11px;
+    font-weight: 700;
+}
+
+
+/* FOOTER LINKS */
+
+.footer-inner a {
+    display: block;
+
+    width: fit-content;
+
+    margin: 7px 0;
+
+    color: var(--footer-text);
+
+    font-size: 10px;
+    text-decoration: none;
+
+    transition:
+        color var(--transition),
+        transform var(--transition);
+}
+
+.footer-inner a:hover {
+    color: var(--yellow);
+
+    transform: translateX(2px);
+}
+
+
+/* SOCIAL LINKS */
+
+.socials {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px;
+
+    color: #ffffff;
+}
+
+.socials a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 30px;
+    height: 30px;
+
+    margin: 0;
+
+    border: 1px solid var(--footer-border);
+    border-radius: 50%;
+
+    color: #ffffff;
+
+    font-size: 14px;
+
+    transition:
+        color var(--transition),
+        background-color var(--transition),
+        border-color var(--transition),
+        transform var(--transition);
+}
+
+.socials a:hover {
+    color: #0b2238;
+
+    border-color: var(--yellow);
+    background: var(--yellow);
+
+    transform: translateY(-2px);
+}
+
+.footer-bottom {
+    display: flex;
+    justify-content: space-between;
+    gap: 20px;
+
+    width: min(1170px, calc(100% - 40px));
+
+    margin: auto;
+    padding: 14px 0;
+
+    border-top: 1px solid var(--footer-border);
+
+    color: var(--footer-muted);
+
+    font-size: 9px;
+}
+
+
+/* =========================================================
+   17. PAGE ENTRANCE ANIMATION
+========================================================= */
+
+@keyframes mainContentEnter {
+    from {
+        opacity: 0;
+        transform: translateY(12px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+main {
+    animation: mainContentEnter 0.4s ease-out both;
+}
+
+
+/* =========================================================
+   18. RESPONSIVE — TABLETS
+========================================================= */
+
+@media (max-width: 1050px) {
+
+    .header-inner {
+        gap: 16px;
+    }
+
+    .navigation {
+        gap: 16px;
+        margin-right: 18px;
+    }
+
+    .footer-inner {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 30px;
+    }
+}
+
+
+/* =========================================================
+   19. RESPONSIVE — SMALL TABLETS
+========================================================= */
+
+@media (max-width: 760px) {
+
+    .header {
+        height: auto;
+        min-height: 66px;
+    }
+
+    .header-inner {
+        min-height: 66px;
+        height: auto;
+
+        flex-wrap: wrap;
+
+        padding: 14px 0;
+
+        row-gap: 12px;
+    }
+
+    .logo {
+        font-size: 25px;
+    }
+
+    .navigation {
+        order: 3;
+
+        width: 100%;
+
+        margin: 0;
+
+        justify-content: space-between;
+        gap: 12px;
+
+        overflow-x: auto;
+    }
+
+    .nav-link {
+        min-height: 34px;
+
+        padding: 8px 0;
+
+        font-size: 11px;
+    }
+
+    .header-actions {
+        margin-left: auto;
+        gap: 9px;
+    }
+
+    .contact-hero {
+        min-height: 245px;
+        padding: 44px 18px;
+    }
+
+    .contact-section {
+        padding: 50px 0;
+    }
+
+    .contact-container {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 36px;
+    }
+
+    .contact-information h2,
+    .form-header h2 {
+        font-size: 23px;
+    }
+
+    .contact-form-card {
+        padding: 26px 20px;
+
+        border-radius: var(--radius);
+    }
+
+    .contact-details {
+        gap: 19px;
+    }
+
+    .footer-inner {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+
+        padding: 30px 0;
+    }
+}
+
+
+/* =========================================================
+   20. RESPONSIVE — MOBILE
+========================================================= */
+
+@media (max-width: 480px) {
+
+    .header-inner,
+    .contact-container,
+    .footer-inner,
+    .footer-bottom {
+        width: calc(100% - 32px);
+    }
+
+    .header-actions {
+        gap: 7px;
+    }
+
+    .profile-button {
+        width: 34px;
+        height: 34px;
+
+        font-size: 22px;
+    }
+
+    .profile-dropdown {
+        width: 245px;
+        max-width: calc(100vw - 24px);
+    }
+
+    .switch {
+        width: 36px;
+        height: 21px;
+    }
+
+    .slider::before {
+        width: 17px;
+        height: 17px;
+    }
+
+    .switch input:checked + .slider::before {
+        transform: translateX(15px);
+    }
+
+    .contact-form-card {
+        padding: 22px 16px;
+    }
+
+    .footer-bottom {
+        flex-direction: column;
+        gap: 6px;
+    }
+}
+
+
+/* =========================================================
+   21. REDUCED MOTION ACCESSIBILITY
+========================================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    html {
+        scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+
+    main {
+        animation: none !important;
+    }
+}
+
+
+/* =========================================================
+   22. THEME RESTORATION
+   Prevents motion while the saved theme is applied on load.
+========================================================= */
+
+html.theme-loading *,
+html.theme-loading *::before,
+html.theme-loading *::after {
+    transition: none !important;
+    animation: none !important;
+}
+
+html.theme-loading .switch {
+    visibility: hidden;
+}

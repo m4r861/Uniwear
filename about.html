@@ -1,0 +1,584 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    
+<script>
+
+    const savedTheme = localStorage.getItem("uniwear-dark-mode");
+
+    if (savedTheme === "true") {
+        document.documentElement.classList.add("dark-mode");
+    }
+
+        try {
+            const saved =
+                localStorage.getItem("uniwear-dark-mode") ??
+                localStorage.getItem("uniwearDarkMode");
+
+            if (saved === "true") {
+                document.documentElement.classList.add("dark-mode");
+            }
+        } catch (error) {
+            // Keep the default theme if storage is unavailable.
+        }
+    </script>
+
+    
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link
+
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+    />
+    <link rel="stylesheet" href="aboutStyle.css">
+    <title>Uniwear | About</title>
+</head>
+<body>
+    <header class="header">
+      <div class="header-inner">
+        <a href="Home.html" class="logo"> <span>Uni</span><b>Wear</b> </a>
+
+        <nav class="navigation">
+          <a href="Home.html" class="nav-link">Home</a>
+          <a href="Uniform.html" class="nav-link">Uniform</a>
+          <a href="Reservation.html" class="nav-link">Reservations</a>
+          <a href="About.html" class="nav-link active">About</a>
+          <a href="Contact.html" class="nav-link">Contact</a>
+        </nav>
+
+        <div class="header-actions">
+
+          <label class="switch">
+            <input type="checkbox" id="darkModeToggle"/>
+            <span class="slider"></span>
+          </label>
+
+          <div class="header-profile">
+
+                    <button
+                        type="button"
+                        class="profile-button"
+                        id="headerProfileButton"
+                        aria-label="Open profile menu"
+                        aria-haspopup="true"
+                        aria-expanded="false"
+                        aria-controls="profileDropdown"
+                    >
+                        <i class="fa-solid fa-user-circle"></i>
+                    </button>
+
+                    <!-- DROPDOWN MENU -->
+                    <div
+                        class="profile-dropdown"
+                        id="profileDropdown"
+                    >
+
+                        <!-- STUDENT INFORMATION -->
+                        <div class="dropdown-user-info">
+
+                            <div class="dropdown-user-icon">
+                                <i class="fa-solid fa-user"></i>
+                            </div>
+
+                            <div class="dropdown-user-details">
+
+                                <strong id="headerStudentName">
+                                    Student Name
+                                </strong>
+
+                                <span id="headerStudentEmail">
+                                    student@email.com
+                                </span>
+
+                            </div>
+
+                        </div>
+
+                        <div class="dropdown-divider"></div>
+
+                        <!-- MY PROFILE -->
+                        <a href="profile.html" class="dropdown-item">
+                            <i class="fa-solid fa-user-pen"></i>
+                            <span>My Profile</span>
+                        </a>
+
+                        <!-- HELP & SUPPORT -->
+                        <a href="Help.html" class="dropdown-item">
+                            <i class="fa-solid fa-circle-question"></i>
+                            <span>Help &amp; Support</span>
+                        </a>
+
+                        <div class="dropdown-divider"></div>
+
+                        <!-- LOGOUT -->
+                        <button
+                            type="button"
+                            class="dropdown-item logout-item"
+                            id="logoutButton"
+                        >
+                            <i class="fa-solid fa-right-from-bracket"></i>
+                            <span>Logout</span>
+                        </button>
+
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+      </div>
+    </header>
+
+    <!-- =====================================================
+         MAIN
+    ====================================================== -->
+
+    <main>
+
+
+        <!-- =================================================
+             HERO
+        ================================================== -->
+
+        <section class="about-hero">
+
+            <div class="about-hero-content">
+
+                <span class="eyebrow">
+                    ABOUT UNIWEAR
+                </span>
+
+                <h1>
+                    Quality Uniforms
+                    <br>
+                    <span>for a Brighter Future</span>
+                </h1>
+
+                <p>
+                    At UniWear, we believe every student deserves
+                    high-quality, comfortable, and durable school
+                    uniforms.
+                </p>
+
+                <p>
+                    We make it simple and convenient for students
+                    and parents to get the right uniforms,
+                    anytime and anywhere.
+                </p>
+
+
+                <a
+                    href="Uniform.html"
+                    class="hero-button"
+                >
+
+                    Browse Uniforms
+
+                    <i class="fa-solid fa-arrow-right"></i>
+
+                </a>
+
+            </div>
+
+
+            <div class="about-hero-image">
+
+                <div class="hero-image-circle"></div>
+
+                <div class="student-placeholder">
+
+                    <i class="fa-solid fa-user-graduate"></i>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             FEATURES
+        ================================================== -->
+
+        <section class="features-section">
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-shield-heart"></i>
+
+                </div>
+
+                <h3>
+                    Quality Materials
+                </h3>
+
+                <p>
+                    Durable and comfortable
+                    uniforms for everyday use.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-truck-fast"></i>
+
+                </div>
+
+                <h3>
+                    Convenient Reservation
+                </h3>
+
+                <p>
+                    Quick and easy online
+                    reservation for students.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-award"></i>
+
+                </div>
+
+                <h3>
+                    Trusted Service
+                </h3>
+
+                <p>
+                    A simple and reliable
+                    uniform reservation experience.
+                </p>
+
+            </div>
+
+
+            <div class="feature-card">
+
+                <div class="feature-icon">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+                <h3>
+                    Student Focused
+                </h3>
+
+                <p>
+                    Designed around student
+                    comfort and convenience.
+                </p>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             OUR STORY
+        ================================================== -->
+
+        <section class="story-section">
+
+            <div class="section-heading">
+
+                <span>
+                    OUR STORY
+                </span>
+
+                <h2>
+                    Making School Uniforms
+                    <br>
+                    Simple and Convenient
+                </h2>
+
+            </div>
+
+
+            <div class="story-content">
+
+                <div class="story-image">
+
+                    <div class="story-image-placeholder">
+
+                        <i class="fa-solid fa-shirt"></i>
+
+                        <span>
+                            UniWear
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="story-text">
+
+                    <h3>
+                        From a Simple Need
+                        <br>
+                        to a Meaningful Mission
+                    </h3>
+
+                    <p>
+                        UniWear was created with a simple goal:
+                        to make school uniforms more accessible,
+                        convenient, and reliable for students
+                        and families.
+                    </p>
+
+                    <p>
+                        Instead of spending unnecessary time
+                        searching for available uniforms,
+                        students can browse products, check
+                        available sizes, and reserve what they
+                        need through one convenient platform.
+                    </p>
+
+                    <p>
+                        We aim to provide a simple digital
+                        experience that helps students prepare
+                        for school with confidence.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             VALUES
+        ================================================== -->
+
+        <section class="values-section">
+
+            <div class="section-heading">
+
+                <span>
+                    OUR VALUES
+                </span>
+
+                <h2>
+                    What UniWear Stands For
+                </h2>
+
+            </div>
+
+
+            <div class="values-grid">
+
+                <div class="value-card">
+
+                    <div class="value-icon">
+                        <i class="fa-regular fa-heart"></i>
+                    </div>
+
+                    <h3>
+                        Integrity
+                    </h3>
+
+                    <p>
+                        We do what's right
+                        for our customers.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card">
+
+                    <div class="value-icon">
+                        <i class="fa-regular fa-star"></i>
+                    </div>
+
+                    <h3>
+                        Quality
+                    </h3>
+
+                    <p>
+                        We never compromise
+                        on the quality of our products.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card">
+
+                    <div class="value-icon">
+                        <i class="fa-solid fa-users"></i>
+                    </div>
+
+                    <h3>
+                        Convenience
+                    </h3>
+
+                    <p>
+                        We make the uniform
+                        reservation process easier.
+                    </p>
+
+                </div>
+
+
+                <div class="value-card">
+
+                    <div class="value-icon">
+                        <i class="fa-solid fa-leaf"></i>
+                    </div>
+
+                    <h3>
+                        Community
+                    </h3>
+
+                    <p>
+                        We support students,
+                        families, and schools.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- =================================================
+             CTA
+        ================================================== -->
+
+        <section class="about-cta">
+
+            <div class="cta-icon">
+
+                <i class="fa-solid fa-graduation-cap"></i>
+
+            </div>
+
+
+            <h2>
+                Together for a Better
+                School Journey
+            </h2>
+
+            <p>
+                Make getting your school uniform
+                simple, convenient, and stress-free.
+            </p>
+
+
+            <a
+                href="Uniform.html"
+                class="cta-button"
+            >
+
+                Browse Uniforms
+
+                <i class="fa-solid fa-arrow-right"></i>
+
+            </a>
+
+        </section>
+
+    </main>
+
+
+
+    <!-- =====================================================
+         FOOTER
+    ====================================================== -->
+
+    <footer class="footer">
+
+        <div class="footer-inner">
+
+            <!-- FOOTER BRAND -->
+            <div>
+
+                <div class="footer-logo">
+                    <span>Uni</span><b>Wear</b>
+                </div>
+
+                <p>
+                    Quality uniforms for everyone.
+                </p>
+
+            </div>
+
+            <!-- QUICK LINKS -->
+            <div>
+
+                <h4>Quick Links</h4>
+
+                <a href="Home.html">Home</a>
+                <a href="Uniform.html">Uniforms</a>
+                <a href="Reservation.html">Reservations</a>
+                <a href="About.html">About</a>
+                <a href="Contact.html">Contact</a>
+
+            </div>
+
+            <!-- CATEGORIES -->
+            <div>
+
+                <h4>Categories</h4>
+
+                <a href="Uniform.html?category=Tops">Tops</a>
+                <a href="Uniform.html?category=Bottoms">Bottoms</a>
+                <a href="Uniform.html?category=Outerwear">Outerwear</a>
+                <a href="Uniform.html?category=Accessories">Accessories</a>
+
+            </div>
+
+        
+            <!-- SOCIAL MEDIA -->
+            <div>
+
+                <h4>Follow Us</h4>
+
+                <div class="socials">
+
+                    <a href="#" aria-label="Facebook">
+                        <i class="fa-brands fa-facebook"></i>
+                    </a>
+
+                    <a href="#" aria-label="Instagram">
+                        <i class="fa-brands fa-instagram"></i>
+                    </a>
+
+                    <a href="#" aria-label="X">
+                        <i class="fa-brands fa-x-twitter"></i>
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </footer>
+
+    <script src="aboutScript.js"></script>
+</body>
+</html>
